@@ -263,6 +263,48 @@ select:focus { background: rgba(255,255,255,0.4); border-color: var(--accent); }
 .empty .ic { font-size: 3.5rem; margin-bottom: 15px; opacity: 0.8; }
 .empty h3 { font-size: 1.1rem; margin-bottom: 8px; font-weight: 700; }
 .empty p { font-size: .9rem; color: var(--text2); }
+
+/* Капля — только внешний вид, логика не менялась */
+:root {
+  --glass-bg: rgba(16, 18, 26, 0.58);
+  --glass-border: rgba(255, 255, 255, 0.22);
+  --glass-shadow: 0 16px 40px rgba(0, 0, 0, 0.35), inset 0 1px 0 rgba(255, 255, 255, 0.42);
+  --glass-blur: blur(22px) saturate(1.45);
+  --text: #f4f7fb;
+  --text2: #c5ceda;
+  --text3: #8e9aab;
+  --r: 28px;
+}
+body, [data-theme="dark"] body {
+  background:
+    radial-gradient(720px 360px at 8% -8%, rgba(90, 150, 255, 0.28), transparent 62%),
+    radial-gradient(560px 320px at 100% 0%, rgba(170, 90, 255, 0.16), transparent 58%),
+    #07080d !important;
+  animation: none !important;
+}
+.glass-panel, .sidebar, .topbar, .tb, .sc, .mcard, .tcard, .sup, .auth-card, .npanel {
+  border-radius: 32px;
+  background:
+    linear-gradient(180deg, rgba(255,255,255,0.16), rgba(255,255,255,0.04) 32%, rgba(255,255,255,0.02)),
+    rgba(16, 18, 26, 0.62);
+  border-color: rgba(255,255,255,0.22);
+  box-shadow: 0 16px 40px rgba(0,0,0,0.35), inset 0 1px 0 rgba(255,255,255,0.45), inset 0 -14px 28px rgba(0,0,0,0.2);
+}
+.btn, .auth-btn, .nav-item, .ibtn, .field input, .sbox input, select, .ca button, .toast {
+  border-radius: 999px !important;
+}
+.bp, .auth-btn, .nav-item.active {
+  background: linear-gradient(180deg, #b7d0ff 0%, #4d86f8 42%, #2f6ae8 100%);
+  box-shadow: 0 10px 24px rgba(60, 110, 255, 0.38), inset 0 1px 0 rgba(255,255,255,0.6);
+}
+.btn:active, .auth-btn:active, .nav-item:active, .ibtn:active, .ca button:active {
+  transform: scale(0.97);
+}
+.field input, .sbox input, select {
+  background: rgba(255,255,255,0.08);
+  color: var(--text);
+  box-shadow: inset 0 1px 0 rgba(255,255,255,0.28);
+}
 </style>
 </head>
 <body>
