@@ -1,0 +1,4343 @@
+<!DOCTYPE html>
+<html lang="ru" data-theme="light">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+    <title>🏗️ СтройУчёт | Liquid Glass</title>
+    <style>
+        :root {
+            --glass-bg: rgba(255, 255, 255, 0.45);
+            --glass-border: rgba(255, 255, 255, 0.6);
+            --glass-shadow: 0 8px 32px 0 rgba(31, 38, 135, 0.15);
+            --glass-blur: blur(16px);
+            --accent: #007aff;
+            --accent-glow: rgba(0, 122, 255, 0.4);
+            --text: #1d1d1f;
+            --text2: #515154;
+            --text3: #86868b;
+            --danger: #ff3b30;
+            --success: #34c759;
+            --warning: #ff9500;
+            --r: 20px;
+        }
+
+        [data-theme="dark"] {
+            --glass-bg: rgba(30, 30, 40, 0.5);
+            --glass-border: rgba(255, 255, 255, 0.1);
+            --glass-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.4);
+            --text: #f5f5f7;
+            --text2: #a1a1a6;
+            --text3: #86868b;
+        }
+
+        html[data-accent="teal"] { --accent: #0d9488; --accent-glow: rgba(13, 148, 136, 0.4); }
+        html[data-accent="green"] { --accent: #16a34a; --accent-glow: rgba(22, 163, 74, 0.4); }
+        html[data-accent="orange"] { --accent: #ea580c; --accent-glow: rgba(234, 88, 12, 0.4); }
+        html[data-text="large"] { font-size: 18px; }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+        }
+
+        html {
+            font-size: 15px;
+            height: 100%;
+            max-width: 100%;
+            --sat: env(safe-area-inset-top, 0px);
+            --sab: env(safe-area-inset-bottom, 0px);
+            --sal: env(safe-area-inset-left, 0px);
+            --sar: env(safe-area-inset-right, 0px);
+            --app-h: 100%;
+        }
+
+        body {
+            height: var(--app-h, 100%);
+            min-height: 0;
+            max-width: 100%;
+            color: var(--text);
+            display: flex;
+            overflow: hidden;
+            background: linear-gradient(135deg, #e0f2fe 0%, #bae6fd 50%, #7dd3fc 100%);
+            background-size: 400% 400%;
+            animation: gradientBG 15s ease infinite;
+        }
+
+        [data-theme="dark"] body {
+            background: linear-gradient(135deg, #0f172a 0%, #1e293b 50%, #0f172a 100%);
+            background-size: 400% 400%;
+            animation: gradientBG 15s ease infinite;
+        }
+
+        @keyframes gradientBG {
+            0% {
+                background-position: 0% 50%;
+            }
+
+            50% {
+                background-position: 100% 50%;
+            }
+
+            100% {
+                background-position: 0% 50%;
+            }
+        }
+
+        .auth {
+            position: fixed;
+            inset: 0;
+            display: flex;
+            align-items: flex-start;
+            justify-content: center;
+            z-index: 5000;
+            background: rgba(0, 0, 0, 0.2);
+            backdrop-filter: blur(5px);
+            overflow-y: auto;
+            -webkit-overflow-scrolling: touch;
+            padding: calc(12px + var(--sat, 0px)) calc(12px + var(--sar, 0px)) calc(16px + var(--sab, 0px)) calc(12px + var(--sal, 0px));
+        }
+
+        .auth.hidden {
+            display: none;
+        }
+
+        .auth-card {
+            background: var(--glass-bg);
+            backdrop-filter: var(--glass-blur);
+            -webkit-backdrop-filter: var(--glass-blur);
+            border: 1px solid var(--glass-border);
+            border-radius: 24px;
+            padding: 28px 20px;
+            width: 100%;
+            max-width: 420px;
+            margin: auto;
+            box-shadow: var(--glass-shadow);
+        }
+
+        .auth-logo {
+            text-align: center;
+            font-size: 3.5rem;
+            margin-bottom: 15px;
+            filter: drop-shadow(0 4px 6px rgba(0, 0, 0, 0.1));
+        }
+
+        .auth-card h2 {
+            text-align: center;
+            font-size: 1.5rem;
+            margin-bottom: 6px;
+            font-weight: 700;
+        }
+
+        .sub {
+            text-align: center;
+            color: var(--text2);
+            font-size: .9rem;
+            margin-bottom: 25px;
+        }
+
+        .field {
+            margin-bottom: 15px;
+            position: relative;
+        }
+
+        .field input {
+            width: 100%;
+            padding: 14px 44px 14px 16px;
+            border: 1px solid var(--glass-border);
+            border-radius: 12px;
+            font-size: 1rem;
+            background: rgba(255, 255, 255, 0.2);
+            color: var(--text);
+            outline: none;
+            transition: 0.3s;
+        }
+
+        .field input:focus {
+            background: rgba(255, 255, 255, 0.4);
+            border-color: var(--accent);
+            box-shadow: 0 0 0 4px var(--accent-glow);
+        }
+
+        .eye {
+            position: absolute;
+            right: 14px;
+            bottom: 14px;
+            background: none;
+            border: none;
+            font-size: 1.1rem;
+            opacity: .5;
+            cursor: pointer;
+        }
+
+        .auth-btn {
+            width: 100%;
+            padding: 14px;
+            background: var(--accent);
+            color: #fff;
+            border: none;
+            border-radius: 12px;
+            font-size: 1rem;
+            font-weight: 600;
+            margin-top: 10px;
+            cursor: pointer;
+            transition: 0.3s;
+            box-shadow: 0 4px 15px var(--accent-glow);
+        }
+
+        .auth-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px var(--accent-glow);
+        }
+
+        .err {
+            background: rgba(255, 59, 48, 0.15);
+            color: var(--danger);
+            padding: 12px;
+            border-radius: 10px;
+            font-size: .85rem;
+            font-weight: 600;
+            margin-bottom: 15px;
+            display: none;
+        }
+
+        .ok {
+            background: rgba(52, 199, 89, 0.15);
+            color: var(--success);
+            padding: 12px;
+            border-radius: 10px;
+            font-size: .85rem;
+            font-weight: 600;
+            margin-bottom: 15px;
+            display: none;
+        }
+
+        .err.show,
+        .ok.show {
+            display: block;
+        }
+
+        .hidden {
+            display: none !important;
+        }
+
+        #app {
+            display: flex;
+            width: 100%;
+            height: var(--app-h, 100%);
+            max-height: var(--app-h, 100%);
+            min-height: 0;
+            padding: calc(8px + var(--sat, 0px)) calc(8px + var(--sar, 0px)) calc(8px + var(--sab, 0px)) calc(8px + var(--sal, 0px));
+            gap: 12px;
+            overflow: hidden;
+        }
+
+        .sidebar {
+            width: 250px;
+            display: flex;
+            flex-direction: column;
+            flex-shrink: 0;
+            background: var(--glass-bg);
+            backdrop-filter: var(--glass-blur);
+            border: 1px solid var(--glass-border);
+            box-shadow: var(--glass-shadow);
+            border-radius: var(--r);
+            overflow: hidden;
+        }
+
+        .sidebar-header {
+            padding: 20px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            font-weight: 800;
+            font-size: 1.1rem;
+            border-bottom: 1px solid var(--glass-border);
+        }
+
+        .logo-i {
+            width: 40px;
+            height: 40px;
+            border-radius: 12px;
+            background: linear-gradient(135deg, #007aff, #00c6ff);
+            color: #fff;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.3rem;
+            box-shadow: 0 4px 10px var(--accent-glow);
+        }
+
+        .sidebar-nav {
+            flex: 1;
+            padding: 15px 10px;
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+            overflow-y: auto;
+            min-height: 0;
+        }
+
+        .nav-item {
+            position: relative;
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            padding: 12px 16px;
+            border: none;
+            background: none;
+            color: var(--text2);
+            font-size: .95rem;
+            font-weight: 600;
+            border-radius: 12px;
+            cursor: pointer;
+            text-align: left;
+            transition: 0.2s;
+        }
+
+        .nav-item:hover {
+            background: rgba(255, 255, 255, 0.2);
+            color: var(--text);
+        }
+
+        .nav-item.active {
+            background: var(--accent);
+            color: #fff;
+            box-shadow: 0 4px 12px var(--accent-glow);
+        }
+
+        .nav-item .ni {
+            font-size: 1.3rem;
+            width: 24px;
+            text-align: center;
+        }
+
+        .sidebar-footer {
+            padding: 15px 10px;
+            border-top: 1px solid var(--glass-border);
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+        }
+
+        .main {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            min-width: 0;
+            min-height: 0;
+            height: 100%;
+            gap: 10px;
+        }
+
+        .topbar {
+            padding: 15px 25px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-radius: var(--r);
+            background: var(--glass-bg);
+            backdrop-filter: var(--glass-blur);
+            border: 1px solid var(--glass-border);
+            box-shadow: var(--glass-shadow);
+        }
+
+        .topbar h2 {
+            font-size: 1.3rem;
+            font-weight: 700;
+        }
+
+        .top-actions {
+            display: flex;
+            gap: 10px;
+            align-items: center;
+        }
+
+        .ibtn {
+            width: 42px;
+            height: 42px;
+            border-radius: 50%;
+            border: 1px solid var(--glass-border);
+            background: rgba(255, 255, 255, 0.2);
+            color: var(--text);
+            font-size: 1.2rem;
+            position: relative;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: 0.2s;
+        }
+
+        .ibtn:hover {
+            background: rgba(255, 255, 255, 0.4);
+            transform: translateY(-2px);
+        }
+
+        .ncount {
+            position: absolute;
+            top: -2px;
+            right: -2px;
+            background: var(--danger);
+            color: #fff;
+            font-size: .65rem;
+            font-weight: 800;
+            min-width: 18px;
+            height: 18px;
+            border-radius: 9px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 0 5px;
+            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.2);
+        }
+
+        .content {
+            flex: 1;
+            padding: 6px;
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+            min-height: 0;
+            border-radius: var(--r);
+        }
+
+        .cloud-status {
+            padding: 10px 18px;
+            margin: 0 10px 15px;
+            background: rgba(0, 122, 255, 0.1);
+            border: 1px solid rgba(0, 122, 255, 0.2);
+            border-radius: 14px;
+            font-size: .85rem;
+            color: var(--accent);
+            font-weight: 600;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            backdrop-filter: blur(5px);
+        }
+
+        .cloud-status.error {
+            background: rgba(255, 59, 48, .1);
+            border-color: rgba(255, 59, 48, .3);
+            color: var(--danger);
+        }
+
+        .cloud-status.ok {
+            background: rgba(52, 199, 89, .1);
+            border-color: rgba(52, 199, 89, .3);
+            color: var(--success);
+        }
+
+        .npanel {
+            position: fixed;
+            top: 80px;
+            right: 25px;
+            width: 380px;
+            max-height: 70vh;
+            z-index: 3000;
+            display: none;
+            flex-direction: column;
+            overflow: hidden;
+            background: var(--glass-bg);
+            backdrop-filter: var(--glass-blur);
+            border: 1px solid var(--glass-border);
+            border-radius: var(--r);
+            box-shadow: var(--glass-shadow);
+        }
+
+        .npanel.open {
+            display: flex;
+        }
+
+        .nhead {
+            padding: 16px 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 1px solid var(--glass-border);
+        }
+
+        .nhead h3 {
+            font-size: 1rem;
+        }
+
+        .nhead button {
+            background: none;
+            border: none;
+            color: var(--accent);
+            font-size: .85rem;
+            font-weight: 700;
+            cursor: pointer;
+        }
+
+        .nlist {
+            flex: 1;
+            overflow-y: auto;
+            padding: 10px;
+        }
+
+        .nitem {
+            display: flex;
+            gap: 12px;
+            padding: 12px;
+            border-radius: 14px;
+            transition: 0.2s;
+        }
+
+        .nitem.unread {
+            background: rgba(255, 255, 255, 0.3);
+        }
+
+        .nitem:hover {
+            background: rgba(255, 255, 255, 0.2);
+        }
+
+        .nicon {
+            font-size: 1.5rem;
+        }
+
+        .nbody {
+            flex: 1;
+        }
+
+        .ntitle {
+            font-weight: 700;
+            font-size: .9rem;
+        }
+
+        .ntext {
+            font-size: .8rem;
+            color: var(--text2);
+            margin-top: 2px;
+        }
+
+        .ntime {
+            font-size: .7rem;
+            color: var(--text3);
+            margin-top: 4px;
+        }
+
+        .ndel {
+            background: none;
+            border: none;
+            color: var(--text3);
+            font-size: 1rem;
+            cursor: pointer;
+            align-self: start;
+        }
+
+        .nempty {
+            padding: 40px 20px;
+            text-align: center;
+            color: var(--text3);
+        }
+
+        .view {
+            display: none;
+            flex: 1;
+            min-height: 0;
+            flex-direction: column;
+            overflow: hidden;
+        }
+
+        .view.active {
+            display: flex;
+        }
+
+        .view.active:not(#v-chat) {
+            overflow-y: auto;
+            -webkit-overflow-scrolling: touch;
+        }
+
+        .tb {
+            padding: 15px;
+            margin-bottom: 15px;
+            display: flex;
+            gap: 12px;
+            align-items: center;
+            flex-wrap: wrap;
+            background: var(--glass-bg);
+            backdrop-filter: var(--glass-blur);
+            border: 1px solid var(--glass-border);
+            border-radius: var(--r);
+            box-shadow: var(--glass-shadow);
+        }
+
+        .sbox {
+            flex: 1;
+            min-width: 200px;
+            position: relative;
+        }
+
+        .sbox input {
+            width: 100%;
+            padding: 12px 16px 12px 40px;
+            border: 1px solid var(--glass-border);
+            border-radius: 14px;
+            font-size: .9rem;
+            background: rgba(255, 255, 255, 0.2);
+            color: var(--text);
+            outline: none;
+            transition: 0.3s;
+        }
+
+        .sbox input:focus {
+            background: rgba(255, 255, 255, 0.4);
+            border-color: var(--accent);
+            box-shadow: 0 0 0 4px var(--accent-glow);
+        }
+
+        .sbox::before {
+            content: '🔍';
+            position: absolute;
+            left: 14px;
+            top: 50%;
+            transform: translateY(-50%);
+            font-size: 1rem;
+            opacity: .6;
+        }
+
+        select {
+            padding: 12px 16px;
+            border: 1px solid var(--glass-border);
+            border-radius: 14px;
+            font-size: .9rem;
+            background: rgba(255, 255, 255, 0.2);
+            color: var(--text);
+            outline: none;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        select:focus {
+            background: rgba(255, 255, 255, 0.4);
+            border-color: var(--accent);
+        }
+
+        .btn {
+            padding: 12px 20px;
+            border: none;
+            border-radius: 14px;
+            font-size: .9rem;
+            font-weight: 700;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        .bp {
+            background: var(--accent);
+            color: #fff;
+            box-shadow: 0 4px 15px var(--accent-glow);
+        }
+
+        .bp:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px var(--accent-glow);
+        }
+
+        .bs {
+            background: rgba(255, 255, 255, 0.2);
+            color: var(--text);
+            border: 1px solid var(--glass-border);
+        }
+
+        .bs:hover {
+            background: rgba(255, 255, 255, 0.4);
+        }
+
+        .bd {
+            background: var(--danger);
+            color: #fff;
+            box-shadow: 0 4px 15px rgba(255, 59, 48, 0.4);
+        }
+
+        .bok {
+            background: var(--success);
+            color: #fff;
+            box-shadow: 0 4px 15px rgba(52, 199, 89, 0.4);
+        }
+
+        .stats {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+            gap: 15px;
+            margin-bottom: 15px;
+        }
+
+        .sc {
+            padding: 18px;
+            text-align: center;
+            background: var(--glass-bg);
+            backdrop-filter: var(--glass-blur);
+            border: 1px solid var(--glass-border);
+            border-radius: var(--r);
+            box-shadow: var(--glass-shadow);
+            transition: 0.3s;
+        }
+
+        .sc:hover {
+            transform: translateY(-5px);
+        }
+
+        .sc .n {
+            font-size: 1.8rem;
+            font-weight: 800;
+            color: var(--accent);
+            text-shadow: 0 2px 10px var(--accent-glow);
+        }
+
+        .sc.urg .n {
+            color: var(--danger);
+            text-shadow: 0 2px 10px rgba(255, 59, 48, 0.3);
+        }
+
+        .sc.soon .n {
+            color: var(--warning);
+            text-shadow: 0 2px 10px rgba(255, 149, 0, 0.3);
+        }
+
+        .sc.done .n {
+            color: var(--success);
+            text-shadow: 0 2px 10px rgba(52, 199, 89, 0.3);
+        }
+
+        .sc .l {
+            font-size: .8rem;
+            color: var(--text2);
+            margin-top: 4px;
+            font-weight: 600;
+        }
+
+        .mgrid,
+        .tgrid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 15px;
+        }
+
+        .mcard,
+        .tcard {
+            padding: 20px;
+            background: var(--glass-bg);
+            backdrop-filter: var(--glass-blur);
+            border: 1px solid var(--glass-border);
+            border-radius: var(--r);
+            box-shadow: var(--glass-shadow);
+            transition: 0.3s;
+            border-left: 4px solid var(--accent);
+        }
+
+        .mcard:hover,
+        .tcard:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 12px 40px 0 rgba(31, 38, 135, 0.25);
+        }
+
+        .tcard.st-ok {
+            border-left-color: var(--success);
+        }
+
+        .tcard.st-repair {
+            border-left-color: var(--danger);
+        }
+
+        .ch {
+            display: flex;
+            justify-content: space-between;
+            align-items: start;
+            margin-bottom: 12px;
+            gap: 10px;
+        }
+
+        .ct {
+            font-size: 1.1rem;
+            font-weight: 800;
+            flex: 1;
+            word-break: break-word;
+        }
+
+        .ccat {
+            background: rgba(255, 255, 255, 0.4);
+            padding: 4px 10px;
+            border-radius: 10px;
+            font-size: .75rem;
+            font-weight: 700;
+            color: var(--text2);
+            white-space: nowrap;
+            border: 1px solid var(--glass-border);
+        }
+
+        .mrow {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 10px;
+            margin: 12px 0;
+        }
+
+        .mbox {
+            background: rgba(255, 255, 255, 0.2);
+            border-radius: 12px;
+            padding: 10px 12px;
+            border: 1px solid rgba(255, 255, 255, 0.3);
+        }
+
+        .mbox .ml {
+            font-size: .7rem;
+            color: var(--text3);
+            text-transform: uppercase;
+            font-weight: 800;
+            letter-spacing: .05em;
+        }
+
+        .mbox .mv {
+            font-size: 1rem;
+            font-weight: 800;
+            margin-top: 4px;
+        }
+
+        .mbox .mv.price {
+            color: var(--success);
+        }
+
+        .mbox.wide {
+            grid-column: 1/-1;
+        }
+
+        .mrest {
+            font-size: 1.5rem;
+            font-weight: 900;
+            color: var(--accent);
+            text-shadow: 0 2px 10px var(--accent-glow);
+        }
+
+        .mdesc {
+            font-size: .85rem;
+            color: var(--text2);
+            margin: 10px 0;
+            line-height: 1.5;
+        }
+
+        .ca {
+            display: flex;
+            gap: 8px;
+            justify-content: flex-end;
+            margin-top: 15px;
+            flex-wrap: wrap;
+            align-items: center;
+        }
+
+        .ca button {
+            padding: 8px 14px;
+            border: 1px solid var(--glass-border);
+            border-radius: 10px;
+            font-size: .8rem;
+            font-weight: 700;
+            cursor: pointer;
+            background: rgba(255, 255, 255, 0.2);
+            color: var(--text);
+            transition: 0.2s;
+        }
+
+        .ca button:hover {
+            background: rgba(255, 255, 255, 0.5);
+        }
+
+        .bdl {
+            color: var(--danger) !important;
+            background: rgba(255, 59, 48, 0.1) !important;
+            border-color: rgba(255, 59, 48, 0.2) !important;
+        }
+
+        .bspend {
+            color: #c47700 !important;
+            background: rgba(255, 149, 0, 0.1) !important;
+            border-color: rgba(255, 149, 0, 0.2) !important;
+        }
+
+        .status-badge {
+            display: inline-block;
+            padding: 6px 12px;
+            border-radius: 12px;
+            font-size: .75rem;
+            font-weight: 800;
+            text-transform: uppercase;
+            border: 1px solid var(--glass-border);
+        }
+
+        .sb-ok {
+            background: rgba(52, 199, 89, 0.15);
+            color: var(--success);
+        }
+
+        .sb-repair {
+            background: rgba(255, 59, 48, 0.15);
+            color: var(--danger);
+        }
+
+        .sb-warehouse {
+            background: rgba(255, 255, 255, 0.3);
+            color: var(--text2);
+        }
+
+        .slist {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+            overflow-y: auto;
+            flex: 1;
+        }
+
+        .sup {
+            padding: 20px;
+            background: var(--glass-bg);
+            backdrop-filter: var(--glass-blur);
+            border: 1px solid var(--glass-border);
+            border-radius: var(--r);
+            box-shadow: var(--glass-shadow);
+            border-left: 4px solid var(--success);
+        }
+
+        .sup.urg {
+            border-left-color: var(--danger);
+            background: rgba(255, 59, 48, 0.05);
+        }
+
+        .sup.from-cart {
+            border-left-color: var(--accent);
+        }
+
+        .otop {
+            display: flex;
+            justify-content: space-between;
+            align-items: start;
+            gap: 10px;
+            margin-bottom: 12px;
+            flex-wrap: wrap;
+        }
+
+        .otitle {
+            font-size: 1.1rem;
+            font-weight: 800;
+        }
+
+        .supinfo {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+            gap: 12px;
+            margin: 15px 0;
+            padding: 15px;
+            background: rgba(255, 255, 255, 0.15);
+            border-radius: 14px;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+        }
+
+        .ii {
+            display: flex;
+            flex-direction: column;
+            gap: 3px;
+        }
+
+        .il {
+            font-size: .7rem;
+            color: var(--text3);
+            text-transform: uppercase;
+            font-weight: 800;
+        }
+
+        .iv {
+            font-size: .95rem;
+            font-weight: 700;
+        }
+
+        .iv.price {
+            color: var(--success);
+        }
+
+        .supnotes {
+            font-size: .85rem;
+            color: var(--text2);
+            margin: 12px 0;
+            padding: 12px;
+            background: rgba(255, 255, 255, 0.2);
+            border-radius: 10px;
+            white-space: pre-wrap;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+        }
+
+        .supact {
+            display: flex;
+            gap: 10px;
+            justify-content: flex-end;
+            flex-wrap: wrap;
+            margin-top: 15px;
+        }
+
+        .stg {
+            padding: 6px 12px;
+            border-radius: 12px;
+            font-size: .75rem;
+            font-weight: 800;
+            text-transform: uppercase;
+            white-space: nowrap;
+            border: 1px solid var(--glass-border);
+        }
+
+        .stg-pending {
+            background: rgba(255, 149, 0, 0.15);
+            color: var(--warning);
+        }
+
+        .stg-rejected {
+            background: rgba(255, 59, 48, 0.15);
+            color: var(--danger);
+        }
+
+        .stg-contract-negotiation {
+            background: rgba(255, 255, 255, 0.2);
+            color: var(--text2);
+        }
+
+        .stg-contract-signed,
+        .stg-order-placed {
+            background: rgba(0, 122, 255, 0.15);
+            color: var(--accent);
+        }
+
+        .stg-production,
+        .stg-delivery {
+            background: rgba(255, 149, 0, 0.15);
+            color: var(--warning);
+        }
+
+        .stg-received {
+            background: rgba(52, 199, 89, 0.15);
+            color: var(--success);
+        }
+
+        .clay {
+            display: grid;
+            grid-template-columns: 1fr 400px;
+            gap: 15px;
+            align-items: start;
+            flex: 1;
+            overflow-y: auto;
+        }
+
+        .cp,
+        .setsec {
+            background: var(--glass-bg);
+            backdrop-filter: var(--glass-blur);
+            border: 1px solid var(--glass-border);
+            border-radius: var(--r);
+            padding: 20px;
+            box-shadow: var(--glass-shadow);
+        }
+
+        .cp h3,
+        .setsec h3 {
+            font-size: 1.05rem;
+            margin-bottom: 15px;
+            font-weight: 800;
+        }
+
+        .cfr {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 12px;
+            margin-bottom: 12px;
+        }
+
+        .cfr input,
+        .cfr select {
+            padding: 12px;
+            border: 1px solid var(--glass-border);
+            border-radius: 12px;
+            font-size: .9rem;
+            background: rgba(255, 255, 255, 0.2);
+            color: var(--text);
+            outline: none;
+            transition: 0.3s;
+        }
+
+        .cfr input:focus,
+        .cfr select:focus {
+            background: rgba(255, 255, 255, 0.4);
+            border-color: var(--accent);
+        }
+
+        .citem {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 12px;
+            padding: 12px 15px;
+            background: rgba(255, 255, 255, 0.2);
+            border-radius: 12px;
+            border: 1px solid var(--glass-border);
+            margin-bottom: 8px;
+            border-left: 3px solid var(--accent);
+        }
+
+        .cit {
+            font-weight: 700;
+            font-size: .95rem;
+        }
+
+        .cim {
+            font-size: .8rem;
+            color: var(--text3);
+        }
+
+        .cip {
+            font-weight: 800;
+            color: var(--success);
+        }
+
+        .cir {
+            background: rgba(255, 59, 48, 0.1);
+            color: var(--danger);
+            border: 1px solid rgba(255, 59, 48, 0.2);
+            width: 32px;
+            height: 32px;
+            border-radius: 10px;
+            cursor: pointer;
+            transition: 0.2s;
+        }
+
+        .cir:hover {
+            background: var(--danger);
+            color: #fff;
+        }
+
+        .cempty {
+            text-align: center;
+            padding: 40px 20px;
+            color: var(--text3);
+            font-weight: 600;
+        }
+
+        .csrow {
+            display: flex;
+            justify-content: space-between;
+            padding: 8px 0;
+            font-size: .9rem;
+            color: var(--text2);
+            font-weight: 600;
+        }
+
+        .csrow.tot {
+            border-top: 2px solid var(--glass-border);
+            margin-top: 10px;
+            padding-top: 12px;
+            font-size: 1.1rem;
+            font-weight: 800;
+            color: var(--text);
+        }
+
+        .csrow.tot .v {
+            color: var(--success);
+        }
+
+        .rlist {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+            margin: 10px 0 15px;
+        }
+
+        .ropt {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            padding: 12px 15px;
+            background: rgba(255, 255, 255, 0.15);
+            border-radius: 12px;
+            border: 1px solid transparent;
+            cursor: pointer;
+            transition: 0.2s;
+        }
+
+        .ropt.sel {
+            border-color: var(--accent);
+            background: rgba(0, 122, 255, 0.1);
+            box-shadow: 0 0 0 3px var(--accent-glow);
+        }
+
+        .rn {
+            font-weight: 700;
+            font-size: .9rem;
+            flex: 1;
+        }
+
+        .rr {
+            font-size: .75rem;
+            color: var(--text3);
+        }
+
+        .setrow {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px 0;
+            border-bottom: 1px solid var(--glass-border);
+            gap: 15px;
+            flex-wrap: wrap;
+        }
+
+        .setrow:last-child {
+            border-bottom: none;
+        }
+
+        .setlbl {
+            font-size: .95rem;
+            font-weight: 700;
+        }
+
+        .topt {
+            padding: 10px 16px;
+            border: 1px solid var(--glass-border);
+            border-radius: 12px;
+            background: rgba(255, 255, 255, 0.2);
+            color: var(--text);
+            font-size: .85rem;
+            font-weight: 700;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        .topt.sel {
+            border-color: var(--accent);
+            background: rgba(0, 122, 255, 0.1);
+            color: var(--accent);
+            box-shadow: 0 0 0 3px var(--accent-glow);
+        }
+
+        .setbtn {
+            width: 100%;
+            padding: 14px;
+            border: 1px solid var(--glass-border);
+            border-radius: 12px;
+            font-size: .95rem;
+            font-weight: 700;
+            margin-top: 10px;
+            text-align: left;
+            cursor: pointer;
+            background: rgba(255, 255, 255, 0.2);
+            color: var(--text);
+            transition: 0.2s;
+        }
+
+        .setbtn:hover {
+            background: rgba(255, 255, 255, 0.4);
+        }
+
+        .mo {
+            position: fixed;
+            inset: 0;
+            background: rgba(0, 0, 0, 0.4);
+            backdrop-filter: blur(5px);
+            display: none;
+            justify-content: center;
+            align-items: center;
+            z-index: 2000;
+            padding: 20px;
+        }
+
+        .mo.open {
+            display: flex;
+        }
+
+        .modal {
+            background: var(--glass-bg);
+            backdrop-filter: var(--glass-blur);
+            border: 1px solid var(--glass-border);
+            border-radius: 24px;
+            padding: 30px;
+            width: 100%;
+            max-width: 560px;
+            max-height: 90vh;
+            overflow-y: auto;
+            box-shadow: var(--glass-shadow);
+        }
+
+        .modal h2 {
+            margin-bottom: 20px;
+            font-size: 1.3rem;
+            font-weight: 800;
+        }
+
+        .fg {
+            margin-bottom: 15px;
+        }
+
+        .fg label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 700;
+            font-size: .85rem;
+            color: var(--text2);
+        }
+
+        .fg input,
+        .fg textarea,
+        .fg select {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid var(--glass-border);
+            border-radius: 12px;
+            font-size: .95rem;
+            background: rgba(255, 255, 255, 0.2);
+            color: var(--text);
+            outline: none;
+            transition: 0.3s;
+        }
+
+        .fg input:focus,
+        .fg textarea:focus,
+        .fg select:focus {
+            background: rgba(255, 255, 255, 0.4);
+            border-color: var(--accent);
+            box-shadow: 0 0 0 3px var(--accent-glow);
+        }
+
+        .fg textarea {
+            resize: vertical;
+            min-height: 90px;
+        }
+
+        .frow {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 12px;
+        }
+
+        .frow3 {
+            display: grid;
+            grid-template-columns: 1fr 1fr 1fr;
+            gap: 12px;
+        }
+
+        .ma {
+            display: flex;
+            gap: 12px;
+            justify-content: flex-end;
+            margin-top: 20px;
+        }
+
+        .chat-container {
+            display: flex;
+            flex: 1;
+            background: var(--glass-bg);
+            backdrop-filter: var(--glass-blur);
+            border: 1px solid var(--glass-border);
+            border-radius: var(--r);
+            overflow: hidden;
+            box-shadow: var(--glass-shadow);
+            height: 100%;
+            min-height: 0;
+        }
+
+        .chat-sidebar {
+            width: 300px;
+            border-right: 1px solid var(--glass-border);
+            display: flex;
+            flex-direction: column;
+            background: rgba(255, 255, 255, 0.1);
+        }
+
+        .chat-sidebar-header {
+            padding: 20px;
+            font-weight: 800;
+            font-size: 1.1rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 1px solid var(--glass-border);
+        }
+
+        .chat-users {
+            flex: 1;
+            overflow-y: auto;
+            padding: 10px;
+        }
+
+        .chat-user {
+            padding: 12px 15px;
+            border-radius: 14px;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: 5px;
+            transition: 0.2s;
+        }
+
+        .chat-user:hover {
+            background: rgba(255, 255, 255, 0.2);
+        }
+
+        .chat-user.active {
+            background: rgba(0, 122, 255, 0.14);
+            color: inherit;
+            box-shadow: inset 3px 0 0 var(--accent);
+        }
+
+        .chat-user-top {
+            display: flex;
+            justify-content: space-between;
+            gap: 8px;
+            align-items: baseline;
+        }
+
+        .chat-user-time {
+            font-size: .72rem;
+            color: var(--text3);
+            flex-shrink: 0;
+        }
+
+        .chat-user-avatar {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, #007aff, #00c6ff);
+            color: #fff;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 800;
+            font-size: 1.1rem;
+            flex-shrink: 0;
+        }
+
+        .chat-user.active .chat-user-avatar {
+            box-shadow: 0 0 0 2px var(--accent);
+        }
+
+        .msg-day, .chat-hint {
+            align-self: center;
+            font-size: .75rem;
+            font-weight: 700;
+            color: var(--text2);
+            background: rgba(255, 255, 255, 0.55);
+            border-radius: 999px;
+            padding: 4px 10px;
+            margin: 6px 0;
+        }
+
+        [data-theme="dark"] .msg-day,
+        [data-theme="dark"] .chat-hint { background: rgba(0, 0, 0, 0.35); }
+
+        html[data-chat="paper"] .chat-messages {
+            background-color: rgba(255, 255, 255, 0.28);
+            background-image: radial-gradient(rgba(0, 0, 0, 0.08) 1px, transparent 1px);
+            background-size: 16px 16px;
+        }
+
+        [data-theme="dark"][data-chat="paper"] .chat-messages,
+        [data-theme="dark"] html { }
+
+        html[data-theme="dark"][data-chat="paper"] .chat-messages {
+            background-color: rgba(0, 0, 0, 0.18);
+            background-image: radial-gradient(rgba(255, 255, 255, 0.08) 1px, transparent 1px);
+        }
+
+        .msg-who {
+            font-size: .75rem;
+            font-weight: 800;
+            margin-bottom: 2px;
+            color: var(--accent);
+        }
+        .msg-out .msg-who { color: rgba(255,255,255,.9); }
+
+        .chip-row { display: flex; flex-wrap: wrap; gap: 8px; }
+        .chip {
+            border: 1px solid var(--glass-border);
+            background: rgba(255, 255, 255, 0.2);
+            color: var(--text);
+            border-radius: 999px;
+            padding: 8px 12px;
+            font-weight: 700;
+            cursor: pointer;
+        }
+        .chip.sel { background: var(--accent); color: #fff; border-color: transparent; }
+
+        .chat-user-info {
+            flex: 1;
+            min-width: 0;
+        }
+
+        .chat-user-name {
+            font-weight: 700;
+            font-size: .95rem;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+
+        .chat-user-role {
+            font-size: .8rem;
+            opacity: 0.8;
+        }
+
+        .chat-unread {
+            background: var(--danger);
+            color: #fff;
+            border-radius: 10px;
+            padding: 3px 8px;
+            font-size: .75rem;
+            font-weight: 800;
+        }
+
+        .chat-main {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            background: rgba(255, 255, 255, 0.05);
+            min-width: 0;
+            min-height: 0;
+        }
+
+        .chat-header {
+            padding: 15px 25px;
+            border-bottom: 1px solid var(--glass-border);
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            background: rgba(255, 255, 255, 0.1);
+        }
+
+        .chat-messages {
+            flex: 1;
+            overflow-y: auto;
+            padding: 25px;
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+            min-height: 0;
+        }
+
+        .msg {
+            max-width: 70%;
+            padding: 12px 16px;
+            border-radius: 16px;
+            font-size: .95rem;
+            line-height: 1.5;
+            position: relative;
+            word-wrap: break-word;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+        }
+
+        .msg-in {
+            background: rgba(255, 255, 255, 0.6);
+            align-self: flex-start;
+            border-bottom-left-radius: 4px;
+            border: 1px solid rgba(255, 255, 255, 0.8);
+        }
+
+        [data-theme="dark"] .msg-in {
+            background: rgba(255, 255, 255, 0.1);
+            border-color: rgba(255, 255, 255, 0.05);
+        }
+
+        .msg-out {
+            background: var(--accent);
+            color: #fff;
+            align-self: flex-end;
+            border-bottom-right-radius: 4px;
+            box-shadow: 0 4px 15px var(--accent-glow);
+        }
+
+        .msg-time {
+            font-size: .7rem;
+            opacity: 0.8;
+            margin-top: 5px;
+            text-align: right;
+            display: flex;
+            justify-content: flex-end;
+            gap: 5px;
+        }
+
+        .msg-more {
+            position: absolute;
+            top: 6px;
+            right: 6px;
+            width: 28px;
+            height: 28px;
+            border: none;
+            border-radius: 8px;
+            font-size: 1.15rem;
+            line-height: 1;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .msg-out .msg-more { background: rgba(255,255,255,.22); color: #fff; }
+        .msg-in .msg-more { background: rgba(0,0,0,.08); color: var(--text); }
+
+        .msg { padding-right: 40px; }
+
+        .me-card {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            width: 100%;
+            margin-bottom: 8px;
+            padding: 10px;
+            border: none;
+            border-radius: 14px;
+            background: rgba(255,255,255,.18);
+            color: var(--text);
+            cursor: pointer;
+            text-align: left;
+        }
+
+        .me-ava, .set-ava, .top-ava, .profile-ava {
+            width: 42px;
+            height: 42px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, #007aff, #00c6ff);
+            color: #fff;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 800;
+            flex-shrink: 0;
+            background-size: cover;
+            background-position: center;
+        }
+
+        .top-ava { width: 28px; height: 28px; font-size: .85rem; }
+        .set-ava, .profile-ava { width: 72px; height: 72px; font-size: 1.8rem; }
+        .me-name { font-weight: 800; font-size: .92rem; }
+        .me-mail, .set-mail { font-size: .75rem; color: var(--text2); word-break: break-all; }
+
+        .set-profile {
+            display: flex;
+            gap: 14px;
+            align-items: center;
+            cursor: pointer;
+        }
+
+        .switch {
+            width: 48px;
+            height: 28px;
+            appearance: none;
+            background: rgba(0,0,0,.15);
+            border-radius: 99px;
+            position: relative;
+            cursor: pointer;
+            outline: none;
+            flex-shrink: 0;
+        }
+
+        .switch:checked { background: var(--success); }
+        .switch::after {
+            content: '';
+            position: absolute;
+            top: 3px;
+            left: 3px;
+            width: 22px;
+            height: 22px;
+            border-radius: 50%;
+            background: #fff;
+            transition: .2s;
+        }
+        .switch:checked::after { left: 23px; }
+
+        .edit-bar, .rec-bar { display: flex; align-items: center; gap: 8px; width: 100%; }
+        .composer-row { display: flex; align-items: center; gap: 8px; width: 100%; }
+        .rec-mid { flex: 1; display: flex; align-items: center; gap: 8px; min-width: 0; font-weight: 700; }
+        .rec-dot {
+            width: 12px; height: 12px; border-radius: 50%; background: var(--danger);
+            box-shadow: 0 0 0 0 rgba(255,59,48,.7);
+            animation: recPulse 1.1s infinite;
+        }
+        .rec-waves { display: flex; align-items: center; gap: 2px; height: 18px; }
+        .rec-waves i {
+            display: block; width: 3px; height: 8px; border-radius: 2px; background: var(--danger);
+            animation: recWave .9s ease-in-out infinite;
+        }
+        .rec-waves i:nth-child(2) { animation-delay: .1s; }
+        .rec-waves i:nth-child(3) { animation-delay: .2s; }
+        .rec-waves i:nth-child(4) { animation-delay: .3s; }
+        .rec-waves i:nth-child(5) { animation-delay: .15s; }
+        @keyframes recPulse {
+            70% { box-shadow: 0 0 0 8px rgba(255,59,48,0); }
+            100% { box-shadow: 0 0 0 0 rgba(255,59,48,0); }
+        }
+        @keyframes recWave {
+            0%, 100% { height: 6px; }
+            50% { height: 16px; }
+        }
+        .rec-cancel, .rec-send, .edit-cancel {
+            border: none; cursor: pointer; font-weight: 700;
+        }
+        .rec-cancel, .edit-cancel {
+            background: transparent;
+            color: var(--danger);
+            box-shadow: none;
+            height: auto;
+            padding: 8px 10px;
+            border-radius: 10px;
+        }
+        .chat-input-area .rec-send {
+            width: 44px;
+            min-width: 44px;
+            height: 44px;
+            padding: 0;
+            border-radius: 50%;
+            box-shadow: none;
+        }
+        .rec-send {
+            width: 44px; height: 44px; border-radius: 50%; background: var(--accent); color: #fff;
+        }
+        .edit-bar {
+            background: rgba(0,122,255,.12);
+            border-radius: 12px;
+            padding: 8px 10px;
+            margin-bottom: 6px;
+        }
+        .edit-bar .edit-copy { flex: 1; min-width: 0; }
+        .edit-bar small { color: var(--accent); font-weight: 800; }
+        .edit-preview { font-size: .8rem; color: var(--text2); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+
+        .sheet {
+            position: fixed;
+            inset: 0;
+            background: rgba(0,0,0,.45);
+            z-index: 4600;
+            display: none;
+            align-items: flex-end;
+            justify-content: center;
+            padding: 12px;
+            padding-bottom: calc(16px + var(--sab, 0px));
+        }
+        .sheet.open { display: flex; }
+        .sheet-card {
+            width: min(440px, 100%);
+            background: #fff;
+            color: #1d1d1f;
+            border-radius: 18px;
+            padding: 8px;
+        }
+        [data-theme="dark"] .sheet-card { background: #1e1e22; color: #f5f5f7; }
+        .sheet-card button {
+            width: 100%;
+            display: block;
+            padding: 14px;
+            border: none;
+            background: transparent;
+            font-size: 1rem;
+            font-weight: 700;
+            border-radius: 12px;
+            cursor: pointer;
+            color: inherit;
+        }
+        .sheet-card button:hover { background: rgba(0,0,0,.06); }
+        .sheet-card button.danger { color: #ff3b30; }
+        .sheet-preview { padding: 12px 14px 6px; color: #8e8e93; font-size: .85rem; }
+
+        .chat-user-avatar { background-size: cover; background-position: center; }
+
+        .msg-edited {
+            font-size: .65rem;
+            opacity: 0.7;
+            font-style: italic;
+            margin-left: 5px;
+        }
+
+        .chat-input-area {
+            padding: 15px;
+            border-top: 1px solid var(--glass-border);
+            display: flex;
+            gap: 12px;
+            background: rgba(255, 255, 255, 0.1);
+            align-items: center;
+        }
+
+        .chat-input-area input[type="text"] {
+            flex: 1;
+            padding: 14px 20px;
+            border: 1px solid var(--glass-border);
+            border-radius: 24px;
+            font-size: .95rem;
+            background: rgba(255, 255, 255, 0.2);
+            color: var(--text);
+            outline: none;
+            transition: 0.3s;
+        }
+
+        .chat-input-area input[type="text"]:focus {
+            background: rgba(255, 255, 255, 0.4);
+            border-color: var(--accent);
+            box-shadow: 0 0 0 3px var(--accent-glow);
+        }
+
+        .chat-input-area button {
+            padding: 0 24px;
+            border: none;
+            border-radius: 24px;
+            background: var(--accent);
+            color: #fff;
+            font-weight: 700;
+            cursor: pointer;
+            height: 48px;
+            box-shadow: 0 4px 15px var(--accent-glow);
+        }
+
+        .chat-input-area button:hover {
+            transform: scale(1.05);
+        }
+
+        .attach-btn {
+            cursor: pointer;
+            font-size: 1.5rem;
+            color: var(--text2);
+            padding: 0 8px;
+        }
+
+        .attach-btn:hover {
+            color: var(--accent);
+        }
+
+        .file-input {
+            display: none;
+        }
+
+        .chat-empty {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            color: var(--text3);
+        }
+
+        .cbr {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            padding: 12px;
+            background: rgba(255, 59, 48, 0.1);
+            border-radius: 12px;
+            border: 1px solid rgba(255, 59, 48, 0.2);
+            margin-bottom: 15px;
+        }
+
+        .cbr label {
+            color: var(--danger);
+            font-weight: 800;
+            font-size: .9rem;
+            cursor: pointer;
+            margin: 0;
+        }
+
+        .file-msg {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            padding: 12px;
+            background: rgba(0, 0, 0, 0.05);
+            border-radius: 10px;
+            margin-bottom: 5px;
+        }
+
+        .file-msg img {
+            max-width: 100%;
+            max-height: 150px;
+            border-radius: 10px;
+            margin-top: 5px;
+            cursor: pointer;
+        }
+
+        .modal-group {
+            background: var(--glass-bg);
+            backdrop-filter: var(--glass-blur);
+            border: 1px solid var(--glass-border);
+            border-radius: 24px;
+            padding: 30px;
+            width: 100%;
+            max-width: 400px;
+            box-shadow: var(--glass-shadow);
+        }
+
+        .group-user-list {
+            max-height: 200px;
+            overflow-y: auto;
+            margin-bottom: 15px;
+            border: 1px solid var(--glass-border);
+            border-radius: 12px;
+            padding: 15px;
+            background: rgba(255, 255, 255, 0.1);
+        }
+
+        .group-user-item {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: 12px;
+        }
+
+        .group-user-item input[type="checkbox"] {
+            width: 18px;
+            height: 18px;
+            accent-color: var(--accent);
+        }
+
+        .toast {
+            position: fixed;
+            bottom: 30px;
+            left: 50%;
+            transform: translateX(-50%) translateY(100px);
+            background: var(--text);
+            color: var(--glass-bg);
+            padding: 14px 28px;
+            border-radius: 30px;
+            font-weight: 700;
+            font-size: .95rem;
+            opacity: 0;
+            transition: all .4s cubic-bezier(0.68, -0.55, 0.27, 1.55);
+            z-index: 4000;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+        }
+
+        .toast.show {
+            transform: translateX(-50%) translateY(0);
+            opacity: 1;
+        }
+
+        .empty {
+            text-align: center;
+            padding: 60px 20px;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: var(--r);
+            border: 1px dashed var(--glass-border);
+        }
+
+        .empty .ic {
+            font-size: 3.5rem;
+            margin-bottom: 15px;
+            opacity: 0.8;
+        }
+
+        .empty h3 {
+            font-size: 1.1rem;
+            margin-bottom: 8px;
+            font-weight: 700;
+        }
+
+        .empty p {
+            font-size: .9rem;
+            color: var(--text2);
+        }
+
+        /* ========== ANDROID / MOBILE LAYOUT ========== */
+        html, body {
+            -webkit-text-size-adjust: 100%;
+        }
+
+        .mobile-menu-btn {
+            display: none;
+            width: 42px;
+            height: 42px;
+            border-radius: 12px;
+            border: 1px solid var(--glass-border);
+            background: rgba(255, 255, 255, 0.25);
+            font-size: 1.3rem;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            flex-shrink: 0;
+        }
+
+        .chat-back-btn {
+            display: none;
+            background: none;
+            border: none;
+            font-size: 1.4rem;
+            cursor: pointer;
+            color: var(--text);
+            padding: 4px 8px 4px 0;
+            flex-shrink: 0;
+        }
+
+        .sidebar-overlay {
+            display: none;
+            position: fixed;
+            inset: 0;
+            background: rgba(0,0,0,0.4);
+            z-index: 90;
+        }
+
+        .chat-input-area .icon-btn {
+            width: 44px;
+            height: 44px;
+            padding: 0;
+            border-radius: 50%;
+            flex-shrink: 0;
+            background: rgba(255,255,255,0.25);
+            color: var(--text);
+            box-shadow: none;
+            font-size: 1.2rem;
+        }
+
+        @media (max-width: 900px) {
+            html { font-size: 14px; }
+
+            #app {
+                flex-direction: column;
+                gap: 6px;
+            }
+
+            .sidebar {
+                position: fixed;
+                left: 0;
+                top: 0;
+                bottom: 0;
+                width: min(280px, 86vw);
+                z-index: 100;
+                border-radius: 0 var(--r) var(--r) 0;
+                transform: translateX(-105%);
+                transition: transform 0.25s ease;
+                box-shadow: 8px 0 24px rgba(0,0,0,0.2);
+                padding-top: var(--sat, 0px);
+                padding-bottom: var(--sab, 0px);
+            }
+
+            .sidebar.open { transform: translateX(0); }
+            .sidebar-overlay.show { display: block; }
+            .mobile-menu-btn { display: flex; }
+
+            .main {
+                width: 100%;
+                height: 100%;
+                min-height: 0;
+                gap: 6px;
+            }
+
+            .topbar { padding: 8px 10px; gap: 8px; flex-shrink: 0; }
+            .topbar h2 {
+                font-size: 1.05rem;
+                flex: 1;
+                min-width: 0;
+                white-space: nowrap;
+                overflow: hidden;
+                text-overflow: ellipsis;
+            }
+            .cloud-status {
+                margin: 0;
+                padding: 6px 10px;
+                font-size: .75rem;
+                flex-shrink: 0;
+            }
+            .content { padding: 0; }
+
+            .view.active:not(#v-chat) { padding: 4px 2px 8px; }
+
+            .tb { padding: 10px; gap: 8px; margin-bottom: 10px; }
+            .sbox { min-width: 0; flex: 1 1 100%; }
+            .stats { grid-template-columns: 1fr 1fr; gap: 8px; }
+            .sc { padding: 10px 8px; }
+            .sc:hover, .mcard:hover, .tcard:hover, .ibtn:hover { transform: none; }
+            .mgrid, .tgrid { grid-template-columns: 1fr; }
+            .clay { grid-template-columns: 1fr; overflow: visible; }
+            .frow, .frow3, .cfr { grid-template-columns: 1fr; }
+            .auth-card { padding: 22px 16px; }
+            .auth-logo { font-size: 2.4rem; margin-bottom: 8px; }
+            .npanel {
+                left: 12px;
+                right: 12px;
+                width: auto;
+                top: calc(56px + var(--sat, 0px));
+                max-height: 70%;
+            }
+
+            .chat-container {
+                flex-direction: column;
+                height: 100%;
+                min-height: 0;
+                border-radius: 12px;
+            }
+            .chat-sidebar {
+                width: 100%;
+                height: 100%;
+                min-height: 0;
+                border-right: none;
+                display: flex;
+            }
+            .chat-main {
+                display: none;
+                height: 100%;
+                width: 100%;
+                min-height: 0;
+            }
+            .chat-container.chat-open .chat-sidebar { display: none; }
+            .chat-container.chat-open .chat-main { display: flex; }
+            .chat-back-btn { display: inline-flex; align-items: center; }
+            .chat-header { padding: 8px 10px; flex-shrink: 0; }
+            .chat-messages { padding: 10px; min-height: 0; }
+            .msg { max-width: 88%; }
+            .chat-input-area {
+                padding: 8px;
+                gap: 6px;
+                flex-wrap: nowrap;
+                flex-shrink: 0;
+            }
+            .chat-input-area input[type="text"] {
+                padding: 12px 14px;
+                min-width: 0;
+                font-size: 16px;
+            }
+            .chat-input-area button {
+                height: 44px;
+                min-width: 44px;
+                padding: 0 14px;
+                flex-shrink: 0;
+            }
+            .modal, .modal-group {
+                max-width: calc(100vw - 24px);
+                margin: 12px auto;
+                max-height: calc(var(--app-h, 100%) - 24px);
+                overflow-y: auto;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .sidebar { width: 88vw; }
+            .topbar { padding: 8px 8px; }
+            .stats { grid-template-columns: 1fr 1fr; }
+        }
+
+    
+/* Капля — только внешний вид, логика не менялась */
+:root {
+  --glass-bg: rgba(16, 18, 26, 0.58);
+  --glass-border: rgba(255, 255, 255, 0.22);
+  --glass-shadow: 0 16px 40px rgba(0, 0, 0, 0.35), inset 0 1px 0 rgba(255, 255, 255, 0.42);
+  --glass-blur: blur(22px) saturate(1.45);
+  --text: #f4f7fb;
+  --text2: #c5ceda;
+  --text3: #8e9aab;
+  --r: 28px;
+}
+body, [data-theme="dark"] body {
+  background:
+    radial-gradient(720px 360px at 8% -8%, rgba(90, 150, 255, 0.28), transparent 62%),
+    radial-gradient(560px 320px at 100% 0%, rgba(170, 90, 255, 0.16), transparent 58%),
+    #07080d !important;
+  animation: none !important;
+}
+.glass-panel, .sidebar, .topbar, .tb, .sc, .mcard, .tcard, .sup, .auth-card, .npanel {
+  border-radius: 32px;
+  background:
+    linear-gradient(180deg, rgba(255,255,255,0.16), rgba(255,255,255,0.04) 32%, rgba(255,255,255,0.02)),
+    rgba(16, 18, 26, 0.62);
+  border-color: rgba(255,255,255,0.22);
+  box-shadow: 0 16px 40px rgba(0,0,0,0.35), inset 0 1px 0 rgba(255,255,255,0.45), inset 0 -14px 28px rgba(0,0,0,0.2);
+}
+.btn, .auth-btn, .nav-item, .ibtn, .field input, .sbox input, select, .ca button, .toast {
+  border-radius: 999px !important;
+}
+.bp, .auth-btn, .nav-item.active {
+  background: linear-gradient(180deg, #b7d0ff 0%, #4d86f8 42%, #2f6ae8 100%);
+  box-shadow: 0 10px 24px rgba(60, 110, 255, 0.38), inset 0 1px 0 rgba(255,255,255,0.6);
+}
+.btn:active, .auth-btn:active, .nav-item:active, .ibtn:active, .ca button:active {
+  transform: scale(0.97);
+}
+.field input, .sbox input, select {
+  background: rgba(255,255,255,0.08);
+  color: var(--text);
+  box-shadow: inset 0 1px 0 rgba(255,255,255,0.28);
+}
+</style>
+</head>
+
+<body>
+
+    <div class="auth" id="authScreen">
+        <div class="auth-card">
+            <div class="auth-logo">💧</div>
+            <h2 id="authTitle">Вход в СтройУчёт</h2>
+            <p class="sub" id="authSub">Email и пароль Firebase</p>
+            <div class="err" id="errBox"></div>
+            <div class="ok" id="okBox"></div>
+
+            <form id="loginForm">
+                <div class="field"><input type="email" id="emailInput" placeholder="Email" autocomplete="username">
+                </div>
+                <div class="field"><input type="password" id="passInput" placeholder="Пароль"
+                        autocomplete="current-password"><button type="button" class="eye"
+                        onclick="togEye('passInput')">👁️</button></div>
+                <button type="submit" class="auth-btn" id="loginBtn">Войти</button>
+                <div style="text-align:center;margin-top:15px;font-size:.9rem">
+                    Нет аккаунта? <a href="#" style="color:var(--accent);text-decoration:none;font-weight:700"
+                        onclick="toggleAuthMode('reg');return false;">Зарегистрироваться</a>
+                </div>
+            </form>
+
+            <form id="registerForm" class="hidden">
+                <div class="fg" style="margin-bottom:12px"><label>ФИО *</label><input type="text" id="regName"
+                        placeholder="Иванов Иван Иванович" required></div>
+                <div class="fg" style="margin-bottom:12px"><label>Должность *</label><input type="text" id="regRole"
+                        placeholder="Прораб / Снабженец" required></div>
+                <div class="field"><input type="email" id="regEmail" placeholder="Email" autocomplete="username"
+                        required></div>
+                <div class="field"><input type="password" id="regPass" placeholder="Пароль (мин. 6 символов)"
+                        autocomplete="new-password" required><button type="button" class="eye"
+                        onclick="togEye('regPass')">👁️</button></div>
+                <button type="submit" class="auth-btn" id="regBtn"
+                    style="background:var(--success);box-shadow:0 4px 15px rgba(52,199,89,0.4)">Зарегистрироваться</button>
+                <div style="text-align:center;margin-top:15px;font-size:.9rem">
+                    Уже есть аккаунт? <a href="#" style="color:var(--accent);text-decoration:none;font-weight:700"
+                        onclick="toggleAuthMode('login');return false;">Войти</a>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <div class="sidebar-overlay" id="sidebarOverlay"></div>
+    <div id="app" class="hidden">
+        <aside class="sidebar">
+            <div class="sidebar-header">
+                <div class="logo-i">💧</div><span>СтройУчёт</span>
+            </div>
+            <div class="sidebar-nav">
+                <button class="nav-item active" data-view="materials"><span
+                        class="ni">🏭</span><span>Склад</span></button>
+                <button class="nav-item" data-view="tools"><span class="ni">🔧</span><span>Инструмент</span></button>
+                <button class="nav-item" data-view="supply"><span class="ni">📦</span><span>Снабжение</span></button>
+                <button class="nav-item" data-view="cart"><span class="ni">📋</span><span>Заявка</span></button>
+                <button class="nav-item" data-view="chat"><span class="ni">💬</span><span>Чат</span><span
+                        class="chat-unread hidden" id="chatBadge"
+                        style="position:absolute;right:14px;top:12px">0</span></button>
+                <button class="nav-item" data-view="settings"><span class="ni">⚙️</span><span>Настройки</span></button>
+            </div>
+            <div class="sidebar-footer">
+                <button type="button" class="me-card" id="meCard">
+                    <div class="me-ava" id="sideAva">?</div>
+                    <div style="min-width:0">
+                        <div class="me-name" id="sideName">Вход…</div>
+                        <div class="me-mail" id="sideMail"></div>
+                    </div>
+                </button>
+                <button class="nav-item" id="notifBtn"><span class="ni">🔔</span><span>Уведомления</span></button>
+                <button class="nav-item" id="logoutBtn"><span class="ni">🚪</span><span>Выйти</span></button>
+            </div>
+        </aside>
+
+        <main class="main">
+            <div class="topbar">
+                <button class="mobile-menu-btn" id="mobileMenuBtn" type="button" aria-label="Меню">☰</button>
+                <h2 id="pageTitle">Склад</h2>
+                <div class="top-actions">
+                    <button class="ibtn" id="topProfileBtn" type="button" aria-label="Профиль"><span class="top-ava" id="topAva">?</span></button>
+                    <button class="ibtn" id="notifBtn2">🔔<span class="ncount hidden" id="nBadge">0</span></button>
+                </div>
+            </div>
+            <div class="cloud-status" id="cloudStatus">☁️ Firebase: подключение...</div>
+
+            <div class="content">
+                <div class="npanel" id="nPanel">
+                    <div class="nhead">
+                        <h3>🔔 Уведомления</h3><button id="readAllBtn">Прочитать все</button>
+                    </div>
+                    <div class="nlist" id="nList"></div>
+                </div>
+
+                <div class="view active" id="v-materials">
+                    <div class="tb">
+                        <div class="sbox"><input type="text" id="mSearch"
+                                placeholder="Поиск по названию / характеристикам..."></div>
+                        <select id="mFilter">
+                            <option value="all">Все категории</option>
+                            <option>Кирпич/Блоки</option>
+                            <option>Бетон/Раствор</option>
+                            <option>Металл/Арматура</option>
+                            <option>Дерево/Пиломатериалы</option>
+                            <option>Отделка</option>
+                            <option>Кровля</option>
+                            <option>Изоляция</option>
+                            <option>Крепёж</option>
+                            <option>Другое</option>
+                        </select>
+                        <button class="btn bp" id="addMatBtn">➕ Добавить на склад</button>
+                    </div>
+                    <div class="stats">
+                        <div class="sc">
+                            <div class="n" id="mTotal">0</div>
+                            <div class="l">Позиций</div>
+                        </div>
+                        <div class="sc">
+                            <div class="n" id="mCats">0</div>
+                            <div class="l">Категорий</div>
+                        </div>
+                        <div class="sc done">
+                            <div class="n" id="mStockValue">0 ₽</div>
+                            <div class="l">Стоимость остатка</div>
+                        </div>
+                    </div>
+                    <div class="mgrid" id="mGrid" style="overflow-y:auto"></div>
+                </div>
+
+                <div class="view" id="v-tools">
+                    <div class="tb">
+                        <div class="sbox"><input type="text" id="tSearch"
+                                placeholder="Поиск по названию, рабочему, объекту..."></div>
+                        <select id="tFilter">
+                            <option value="all">Все состояния</option>
+                            <option value="warehouse">🏠 На складе</option>
+                            <option value="ok">✅ Исправен</option>
+                            <option value="repair">🛠 Требует ремонта</option>
+                        </select>
+                        <button class="btn bp" id="addToolBtn">➕ Добавить инструмент</button>
+                    </div>
+                    <div class="stats">
+                        <div class="sc">
+                            <div class="n" id="tTotal">0</div>
+                            <div class="l">Всего</div>
+                        </div>
+                        <div class="sc done">
+                            <div class="n" id="tOk">0</div>
+                            <div class="l">Исправно</div>
+                        </div>
+                        <div class="sc soon">
+                            <div class="n" id="tIssued">0</div>
+                            <div class="l">Выдано</div>
+                        </div>
+                        <div class="sc urg">
+                            <div class="n" id="tRepair">0</div>
+                            <div class="l">В ремонте</div>
+                        </div>
+                    </div>
+                    <div class="tgrid" id="tGrid" style="overflow-y:auto"></div>
+                </div>
+
+                <div class="view" id="v-supply">
+                    <div class="tb">
+                        <div class="sbox"><input type="text" id="supSearch" placeholder="Поиск поставщика..."></div>
+                        <select id="supFilter">
+                            <option value="all">Все этапы</option>
+                            <option value="pending">⏳ На согласовании</option>
+                            <option value="contract-negotiation">📝 Договор</option>
+                            <option value="contract-signed">✍️ Заключён</option>
+                            <option value="order-placed">📦 Оформлен</option>
+                            <option value="production">🏭 Производство</option>
+                            <option value="delivery">🚚 Доставка</option>
+                            <option value="received">✅ Получено</option>
+                            <option value="rejected">❌ Отклонено</option>
+                        </select>
+                        <button class="btn bp" id="addSupBtn">➕ Поставка</button>
+                    </div>
+                    <div class="slist" id="supList"></div>
+                </div>
+
+                <div class="view" id="v-cart">
+                    <div class="clay">
+                        <div class="cp">
+                            <h3>🛒 Что нужно заказать</h3>
+                            <div class="cfr">
+                                <input type="text" id="cartItemName" placeholder="Материал *">
+                                <input type="number" id="cartItemQty" placeholder="Кол-во" value="1" min="0.01"
+                                    step="0.01">
+                                <select id="cartItemUnit">
+                                    <option>шт</option>
+                                    <option>м³</option>
+                                    <option>м²</option>
+                                    <option>пог.м</option>
+                                    <option>кг</option>
+                                    <option>т</option>
+                                    <option>мешок</option>
+                                    <option>рулон</option>
+                                </select>
+                                <input type="number" id="cartItemPrice" placeholder="Цена за ед. ₽" value="0" min="0">
+                                <input type="text" id="cartItemNote" placeholder="Комментарий" style="grid-column:1/-1">
+                            </div>
+                            <button class="btn bp" style="width:100%;justify-content:center" id="addCartItemBtn">➕ В
+                                заявку</button>
+                        </div>
+                        <div>
+                            <div class="cp" style="margin-bottom:15px">
+                                <h3>📋 Заявка снабжению</h3>
+                                <div class="citems" id="cartItems"></div>
+                                <div style="margin-top:15px">
+                                    <div class="csrow"><span>Позиций:</span><span id="cartCount">0</span></div>
+                                    <div class="csrow tot"><span>Итого:</span><span class="v" id="cartTotal">0 ₽</span>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="cp" style="margin-bottom:15px">
+                                <h3>👤 Кому отправить</h3>
+                                <div style="font-size:.85rem;color:var(--text3);margin-bottom:8px;font-weight:600">
+                                    Зарегистрированные сотрудники:</div>
+                                <div class="rlist" id="recipientsList"></div>
+                            </div>
+                            <div class="cp" style="margin-bottom:15px">
+                                <h3>📅 Сроки и срочность</h3>
+                                <div class="cbr">
+                                    <input type="checkbox" id="cartUrgent"><label for="cartUrgent">🔥 СРОЧНО</label>
+                                </div>
+                                <div class="fg">
+                                    <label>Ожидаемая дата прихода</label>
+                                    <input type="date" id="cartDate">
+                                </div>
+                            </div>
+                            <button class="btn bok" style="width:100%;justify-content:center;padding:16px"
+                                id="sendCartBtn">📤 Отправить в снабжение</button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="view" id="v-chat">
+                    <div class="chat-container">
+                        <div class="chat-sidebar">
+                            <div class="chat-sidebar-header">
+                                <span>💬 Чаты</span>
+                                <button class="btn bs" style="padding:6px 10px;font-size:.8rem" id="groupModalBtn">➕
+                                    Группа</button>
+                            </div>
+                            <div class="chat-users" id="chatUsersList"></div>
+                        </div>
+                        <div class="chat-main" id="chatMainArea">
+                            <div class="chat-empty">
+                                <div style="font-size:4rem;margin-bottom:15px;opacity:0.5">💧</div>
+                                <h3>Выберите сотрудника</h3>
+                                <p style="margin-top:8px;font-size:.9rem;max-width:280px">Слева список людей. Свои сообщения будут справа, чужие — слева.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="view" id="v-settings">
+                    <div class="setsec" style="margin-bottom:15px">
+                        <div class="set-profile" id="settingsProfile">
+                            <div class="set-ava" id="setAva">?</div>
+                            <div style="min-width:0">
+                                <div class="me-name" id="setName" style="font-size:1.15rem">Профиль</div>
+                                <div id="setRole" style="font-weight:600;margin-top:2px"></div>
+                                <div class="set-mail" id="setMail"></div>
+                                <div style="color:var(--accent);font-weight:700;font-size:.85rem;margin-top:6px">Изменить фото и данные</div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="setsec" style="margin-bottom:15px">
+                        <h3>Уведомления</h3>
+                        <div class="setrow">
+                            <div class="setlbl">Новые сообщения</div>
+                            <input type="checkbox" class="switch" id="notifySwitch" checked>
+                        </div>
+                        <button class="setbtn" id="testNotifyBtn" type="button">Проверить уведомление</button>
+                        <div style="font-size:.8rem;color:var(--text2);margin-top:8px">На компьютере разрешите всплывающие окна Windows. На планшете — пункт «Уведомления» для СтройУчёт.</div>
+                    </div>
+                    <div class="setsec" style="margin-bottom:15px">
+                        <h3>Оформление</h3>
+                        <div class="setrow">
+                            <div class="setlbl">Тема</div>
+                            <div class="theme-opt"><button class="topt" data-theme="light" id="themeLight" type="button">Светлая</button><button class="topt" data-theme="dark" id="themeDark" type="button">Тёмная</button></div>
+                        </div>
+                        <div class="setrow" style="flex-direction:column;align-items:flex-start">
+                            <div class="setlbl">Цвет</div>
+                            <div class="chip-row">
+                                <button type="button" class="chip" data-look="accent" data-value="blue">Синий</button>
+                                <button type="button" class="chip" data-look="accent" data-value="teal">Бирюза</button>
+                                <button type="button" class="chip" data-look="accent" data-value="green">Зелёный</button>
+                                <button type="button" class="chip" data-look="accent" data-value="orange">Оранжевый</button>
+                            </div>
+                        </div>
+                        <div class="setrow" style="flex-direction:column;align-items:flex-start">
+                            <div class="setlbl">Текст</div>
+                            <div class="chip-row">
+                                <button type="button" class="chip" data-look="text" data-value="normal">Обычный</button>
+                                <button type="button" class="chip" data-look="text" data-value="large">Крупный</button>
+                            </div>
+                        </div>
+                        <div class="setrow" style="flex-direction:column;align-items:flex-start">
+                            <div class="setlbl">Фон чата</div>
+                            <div class="chip-row">
+                                <button type="button" class="chip" data-look="chat" data-value="plain">Чистый</button>
+                                <button type="button" class="chip" data-look="chat" data-value="paper">Сетка</button>
+                            </div>
+                            <div style="font-size:.8rem;color:var(--text2)">Тема, цвет, размер текста и фон чата запоминаются на этом устройстве.</div>
+                        </div>
+                    </div>
+                    <div class="setsec" id="updateSection" style="display:none;margin-bottom:15px">
+                        <h3>Обновления</h3>
+                        <div class="setrow">
+                            <div class="setlbl">Версия</div>
+                            <div id="appVersion" style="font-size:.9rem;font-weight:700">-</div>
+                        </div>
+                        <button class="setbtn" id="updateBtn" type="button">Проверить обновления</button>
+                        <div id="updateStatus" style="font-size:.85rem;color:var(--text2);margin-top:10px;font-weight:600;text-align:center"></div>
+                    </div>
+                    <div class="setsec" style="margin-bottom:15px">
+                        <h3>О приложении</h3>
+                        <div class="setrow">
+                            <div class="setlbl">Связь</div>
+                            <div id="fbStatus" style="font-size:.9rem;font-weight:700">Проверка...</div>
+                        </div>
+                        <button class="setbtn" id="testFbBtn" type="button">Проверить связь</button>
+                        <button class="setbtn" id="settingsLogout" type="button" style="margin-top:10px;background:rgba(255,59,48,.12);color:var(--danger)">Выйти из аккаунта</button>
+                    </div>
+                    <div class="setsec" style="margin-bottom:15px">
+                        <h3>Удаление аккаунта</h3>
+                        <div style="font-size:.85rem;color:var(--text2);margin-bottom:10px">Пропадёт вход, имя и фото. Сообщения этого аккаунта уберутся из чатов. Склад и чужие заявки останутся. Вернуть аккаунт нельзя.</div>
+                        <button class="setbtn" id="openDeleteAccount" type="button" style="background:var(--danger);color:#fff">Удалить аккаунт</button>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <div class="mo" id="matModal">
+        <div class="modal">
+            <h2 id="matModalTitle">Позиция на складе</h2>
+            <form id="matForm">
+                <div class="fg"><label>Название *</label><input type="text" id="matTitle" required></div>
+                <div class="frow">
+                    <div class="fg"><label>Категория</label><select id="matCat">
+                            <option>Кирпич/Блоки</option>
+                            <option>Бетон/Раствор</option>
+                            <option>Металл/Арматура</option>
+                            <option>Дерево/Пиломатериалы</option>
+                            <option>Отделка</option>
+                            <option>Кровля</option>
+                            <option>Изоляция</option>
+                            <option>Крепёж</option>
+                            <option selected>Другое</option>
+                        </select></div>
+                    <div class="fg"><label>Ед. измерения</label><select id="matUnit">
+                            <option>шт</option>
+                            <option>м³</option>
+                            <option>м²</option>
+                            <option>пог.м</option>
+                            <option>кг</option>
+                            <option>т</option>
+                            <option>мешок</option>
+                            <option>рулон</option>
+                        </select></div>
+                </div>
+                <div class="frow3">
+                    <div class="fg"><label>Пришло *</label><input type="number" id="matQtyIn" min="0" step="0.01"
+                            value="0" required></div>
+                    <div class="fg"><label>Расход</label><input type="number" id="matQtyOut" min="0" step="0.01"
+                            value="0"></div>
+                    <div class="fg"><label>Цена ₽</label><input type="number" id="matPrice" min="0" step="0.01"
+                            value="0"></div>
+                </div>
+                <div class="fg"><label>Характеристики *</label><textarea id="matContent" required></textarea></div>
+                <div class="ma"><button type="button" class="btn bs" data-close="matModal">Отмена</button><button
+                        type="submit" class="btn bp">💾 Сохранить</button></div>
+            </form>
+        </div>
+    </div>
+
+    <div class="mo" id="spendModal">
+        <div class="modal">
+            <h2>Списать расход</h2>
+            <form id="spendForm">
+                <div class="fg"><label>Позиция</label><input type="text" id="spendName" disabled></div>
+                <div class="fg"><label>Сколько потратили *</label><input type="number" id="spendQty" min="0.01"
+                        step="0.01" required></div>
+                <div class="ma"><button type="button" class="btn bs" data-close="spendModal">Отмена</button><button
+                        type="submit" class="btn bp">➖ Списать</button></div>
+            </form>
+        </div>
+    </div>
+
+    <div class="mo" id="historyModal">
+        <div class="modal">
+            <h2>📜 История приходов</h2>
+            <div id="historyContent" style="font-size:0.95rem; line-height:1.6;"></div>
+            <div class="ma" style="margin-top:20px"><button class="btn bs" data-close="historyModal">Закрыть</button>
+            </div>
+        </div>
+    </div>
+
+    <div class="mo" id="toolModal">
+        <div class="modal">
+            <h2 id="toolModalTitle">Инструмент</h2>
+            <form id="toolForm">
+                <div class="fg"><label>Название *</label><input type="text" id="toolName" required></div>
+                <div class="frow">
+                    <div class="fg"><label>Инв. номер</label><input type="text" id="toolInv"></div>
+                    <div class="fg"><label>Объект</label><input type="text" id="toolObject"></div>
+                </div>
+                <div class="frow">
+                    <div class="fg"><label>У кого (Рабочий)</label><input type="text" id="toolWorker"></div>
+                    <div class="fg"><label>Отв. за ремонт</label><select id="toolRepairMan">
+                            <option value="">-- Не выбран --</option>
+                        </select></div>
+                </div>
+                <div class="fg"><label>Состояние</label><select id="toolState">
+                        <option value="warehouse">🏠 На складе</option>
+                        <option value="ok">✅ Исправен</option>
+                        <option value="repair">🛠 Ремонт</option>
+                    </select></div>
+                <div class="fg"><label>Комментарий</label><textarea id="toolNotes"></textarea></div>
+                <div class="ma"><button type="button" class="btn bs" data-close="toolModal">Отмена</button><button
+                        type="submit" class="btn bp">💾 Сохранить</button></div>
+            </form>
+        </div>
+    </div>
+
+    <div class="mo" id="supModal">
+        <div class="modal">
+            <h2 id="supModalTitle">Поставка</h2>
+            <form id="supForm">
+                <div class="fg"><label>Поставщик *</label><input type="text" id="supSupplier" required></div>
+                <div class="fg"><label>Этап</label><select id="supStage">
+                        <option value="pending">⏳ На согласовании</option>
+                        <option value="contract-negotiation">📝 Договор</option>
+                        <option value="contract-signed">✍️ Заключён</option>
+                        <option value="order-placed">📦 Оформлен</option>
+                        <option value="production">🏭 Производство</option>
+                        <option value="delivery">🚚 Доставка</option>
+                        <option value="received">✅ Получено</option>
+                        <option value="rejected">❌ Отклонено</option>
+                    </select></div>
+                <div class="frow">
+                    <div class="fg"><label>Дата</label><input type="date" id="supDate"></div>
+                    <div class="fg"><label>Сумма ₽</label><input type="number" id="supPrice" value="0"></div>
+                </div>
+                <div class="fg"><label>Примечания</label><textarea id="supNotes"></textarea></div>
+                <div class="ma"><button type="button" class="btn bs" data-close="supModal">Отмена</button><button
+                        type="submit" class="btn bp">💾 Сохранить</button></div>
+            </form>
+        </div>
+    </div>
+
+    <div class="mo" id="groupModal">
+        <div class="modal-group">
+            <h2 style="margin-bottom:20px;font-weight:800">Создать групповой чат</h2>
+            <div class="fg"><label>Название группы *</label><input type="text" id="groupName"
+                    placeholder="Например: Бригада №1"></div>
+            <div class="fg"><label>Участники:</label>
+                <div class="group-user-list" id="groupUsersList"></div>
+            </div>
+            <div class="ma"><button class="btn bs" data-close="groupModal">Отмена</button><button class="btn bp"
+                    id="createGroupBtn">Создать</button></div>
+        </div>
+    </div>
+
+    <div class="mo" id="profileModal">
+        <div class="modal">
+            <h2>Профиль</h2>
+            <div style="display:flex;flex-direction:column;align-items:center;gap:8px;margin-bottom:16px">
+                <div class="profile-ava" id="profileAvaPreview">?</div>
+                <input type="file" id="profilePhoto" accept="image/*" class="file-input">
+                <div style="display:flex;gap:8px">
+                    <button type="button" class="btn bp" id="pickPhotoBtn">Поставить фото</button>
+                    <button type="button" class="btn bs" id="clearPhotoBtn">Убрать</button>
+                </div>
+            </div>
+            <div class="fg"><label>Имя</label><input type="text" id="profileName" placeholder="Как вас видят в чате"></div>
+            <div class="fg"><label>Должность</label><input type="text" id="profileRole" placeholder="Прораб, снабженец…"></div>
+            <div class="fg"><label>Почта</label><div id="profileEmail" style="font-weight:700"></div></div>
+            <div class="ma">
+                <button type="button" class="btn bs" data-close="profileModal">Отмена</button>
+                <button type="button" class="btn bp" id="saveProfileBtn">Сохранить</button>
+            </div>
+        </div>
+    </div>
+
+    <div class="sheet" id="msgSheet">
+        <div class="sheet-card">
+            <div class="sheet-preview" id="msgSheetPreview"></div>
+            <button type="button" id="msgEditBtn">Изменить</button>
+            <button type="button" class="danger" id="msgDeleteBtn">Удалить</button>
+            <button type="button" id="msgSheetClose">Отмена</button>
+        </div>
+    </div>
+
+    <div class="mo" id="deleteAccountModal">
+        <div class="modal">
+            <h2>Удалить аккаунт</h2>
+            <p style="color:var(--text2);font-size:.9rem;margin-bottom:12px">Это навсегда. Чтобы подтвердить, введите пароль от этой почты.</p>
+            <div class="fg"><label>Пароль</label><input type="password" id="deleteAccountPass" autocomplete="current-password" placeholder="Пароль"></div>
+            <div class="ma">
+                <button type="button" class="btn bs" data-close="deleteAccountModal">Отмена</button>
+                <button type="button" class="btn" id="confirmDeleteAccount" style="background:var(--danger);color:#fff">Удалить навсегда</button>
+            </div>
+        </div>
+    </div>
+
+    <div class="toast" id="toast"></div>
+
+    <script type="module">
+        import { initializeApp } from 'https://www.gstatic.com/firebasejs/10.12.0/firebase-app.js';
+        import { getAuth, signInWithEmailAndPassword, signOut, onAuthStateChanged, createUserWithEmailAndPassword, updateProfile, deleteUser, reauthenticateWithCredential, EmailAuthProvider }
+            from 'https://www.gstatic.com/firebasejs/10.12.0/firebase-auth.js';
+        import {
+            getFirestore, collection, doc, getDocs, getCountFromServer,
+            writeBatch, serverTimestamp, enableIndexedDbPersistence,
+            query, where, orderBy, limit, onSnapshot, addDoc, updateDoc, deleteDoc, setDoc
+        } from 'https://www.gstatic.com/firebasejs/10.12.0/firebase-firestore.js';
+
+        const firebaseConfig = {
+            apiKey: "AIzaSyAHrg8cqtBHl3kx7STpl-c4wBGRPXhfr0A",
+            authDomain: "stroy-uchet-2.firebaseapp.com",
+            projectId: "stroy-uchet-2",
+            storageBucket: "stroy-uchet-2.firebasestorage.app",
+            messagingSenderId: "215457009326",
+            appId: "1:215457009326:web:05b25082b5764b6b2f673f"
+        };
+
+        const app = initializeApp(firebaseConfig);
+        const auth = getAuth(app);
+        const db = getFirestore(app);
+        enableIndexedDbPersistence(db).catch(e => console.warn('offline persistence:', e.code || e.message));
+
+        window.FB = {
+            auth, db,
+            signInWithEmailAndPassword, signOut, onAuthStateChanged,
+            createUserWithEmailAndPassword, updateProfile,
+            deleteUser, reauthenticateWithCredential, EmailAuthProvider,
+            collection, doc, getDocs, getCountFromServer,
+            writeBatch, serverTimestamp,
+            query, where, orderBy, limit, onSnapshot,
+            addDoc, updateDoc, deleteDoc, setDoc
+        };
+        window.dispatchEvent(new Event('firebase-ready'));
+    </script>
+
+    <script>
+        /* ================= УТИЛИТЫ ================= */
+        const $ = id => document.getElementById(id);
+        const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+        const fmtDate = iso => { if (!iso) return '—'; const d = new Date(iso); return isNaN(d) ? '—' : d.toLocaleDateString('ru-RU', { day: '2-digit', month: '2-digit', year: 'numeric' }); };
+        const fmtDateTime = iso => { if (!iso) return '—'; const d = new Date(iso); return isNaN(d) ? '—' : d.toLocaleString('ru-RU', { day: '2-digit', month: '2-digit', year: 'numeric', hour: '2-digit', minute: '2-digit' }); };
+        const fmtClock = iso => { const d = new Date(iso); return isNaN(d) ? '' : d.toLocaleTimeString('ru-RU', { hour: '2-digit', minute: '2-digit' }); };
+        function dayLabel(iso) {
+            const d = new Date(iso);
+            if (isNaN(d)) return '';
+            const today = new Date();
+            const a = new Date(today.getFullYear(), today.getMonth(), today.getDate());
+            const b = new Date(d.getFullYear(), d.getMonth(), d.getDate());
+            const diff = Math.round((a - b) / 86400000);
+            if (diff === 0) return 'Сегодня';
+            if (diff === 1) return 'Вчера';
+            return d.toLocaleDateString('ru-RU', { day: 'numeric', month: 'long' });
+        }
+        const fmtMoney = n => (Number(n) || 0).toLocaleString('ru-RU') + ' ₽';
+        let idCounter = 0;
+        const genId = () => Date.now().toString(36) + '_' + (++idCounter).toString(36) + Math.random().toString(36).slice(2, 6);
+        function toast(msg) { const t = $('toast'); if (!t) return; t.textContent = msg; t.classList.add('show'); clearTimeout(t._t); t._t = setTimeout(() => t.classList.remove('show'), 3000); }
+        function closeModal(id) { const el = $(id); if (el) el.classList.remove('open'); }
+        function openModal(id) { const el = $(id); if (el) el.classList.add('open'); }
+        function togEye(id) { const el = $(id); if (el) el.type = el.type === 'password' ? 'text' : 'password'; }
+
+        const DB = {
+            get(k, def) { try { const v = localStorage.getItem(k); return v ? JSON.parse(v) : def; } catch { return def; } },
+            set(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) { } }
+        };
+
+        /* ================= STATE ================= */
+        let materials = DB.get('materials', []);
+        let supplies = DB.get('supplies', []);
+        let cartItems = DB.get('cartItems', []);
+        let recipients = [];
+        let tools = DB.get('tools', []);
+        let settings = DB.get('settings', { theme: 'light' });
+        let chatMessages = [];
+        let chatGroups = [];
+        let activeChatUser = null;
+        let activeChatType = 'user';
+        let groupListeners = {};
+        let unsubscribers = [];
+        let unsubUserMsgsIn = null;
+        let unsubUserMsgsOut = null;
+        let unsubGroups = null;
+        let selectedRecipient = null;
+        let myProfile = null;
+        let editingMessageId = null;
+        let chatNotices = [];
+        let profilePhotoDraft;
+        let msgMenuId = null;
+        const chatPrimed = {};
+        const notifiedMsgIds = new Set();
+
+        function currentUserId() { const u = window.FB?.auth?.currentUser; return u ? u.uid : 'guest'; }
+        function currentUserName() { const u = window.FB?.auth?.currentUser; return u ? (u.displayName || u.email) : 'Вы'; }
+
+        function saveLocal() {
+            DB.set('materials', materials);
+            DB.set('supplies', supplies);
+            DB.set('cartItems', cartItems);
+            DB.set('tools', tools);
+            DB.set('settings', settings);
+        }
+
+        /* ================= CLOUD SAVE ================= */
+        const writeQueue = new Map();
+        async function saveCloud(coll, data, opts = {}) {
+            if (!window.FB || !window.FB.auth.currentUser) return;
+            if (!data.id) { console.warn('saveCloud: нет id', coll, data); return; }
+            const key = coll + '/' + data.id;
+            const prev = writeQueue.get(key);
+            if (prev) prev.cancel = true;
+            const job = { cancel: false };
+            writeQueue.set(key, job);
+            await new Promise(r => setTimeout(r, 120));
+            if (job.cancel) return;
+            try {
+                await window.FB.setDoc(
+                    window.FB.doc(window.FB.db, coll, data.id),
+                    { ...data, updatedAt: new Date().toISOString() },
+                    { merge: opts.merge !== false }
+                );
+            } catch (e) {
+                console.error('saveCloud error', coll, data.id, e);
+                toast('Не сохранилось: ' + (e.message || 'ошибка'));
+            } finally {
+                if (writeQueue.get(key) === job) writeQueue.delete(key);
+            }
+        }
+        async function deleteCloud(coll, id) {
+            if (!window.FB || !window.FB.auth.currentUser) return;
+            try { await window.FB.deleteDoc(window.FB.doc(window.FB.db, coll, id)); }
+            catch (e) { console.error('deleteCloud error', coll, id, e); toast('Не удалилось: ' + (e.message || 'ошибка')); }
+        }
+
+        /* ================= UI UTIL ================= */
+        function applySettings() {
+            const theme = settings.theme || 'light';
+            const accent = settings.accent || 'blue';
+            const text = settings.text || 'normal';
+            const chat = settings.chat || 'plain';
+            const root = document.documentElement;
+            root.setAttribute('data-theme', theme);
+            root.setAttribute('data-accent', accent);
+            root.setAttribute('data-text', text);
+            root.setAttribute('data-chat', chat);
+            document.querySelectorAll('.topt').forEach(b => b.classList.toggle('sel', b.dataset.theme === theme));
+            document.querySelectorAll('.chip[data-look]').forEach(b => b.classList.toggle('sel', settings[b.dataset.look] === b.dataset.value || (!settings[b.dataset.look] && ((b.dataset.look === 'accent' && b.dataset.value === 'blue') || (b.dataset.look === 'text' && b.dataset.value === 'normal') || (b.dataset.look === 'chat' && b.dataset.value === 'plain')))));
+            const sw = $('notifySwitch');
+            if (sw) sw.checked = settings.notify !== false;
+            const upd = $('updateSection');
+            if (upd && window.desktopApp) upd.style.display = '';
+            renderMe();
+        }
+        function myName() { return (myProfile && myProfile.name) || currentUserName(); }
+        function myRole() { return (myProfile && myProfile.role) || ''; }
+        function myEmail() { return (myProfile && myProfile.email) || window.FB?.auth?.currentUser?.email || ''; }
+        function myPhoto() { return (myProfile && myProfile.photo) || ''; }
+        function paintAva(el, name, photo) {
+            if (!el) return;
+            el.textContent = (name || '?').charAt(0).toUpperCase();
+            if (photo) {
+                el.style.backgroundImage = 'url("' + photo + '")';
+                el.style.color = 'transparent';
+            } else {
+                el.style.backgroundImage = '';
+                el.style.color = '';
+            }
+        }
+        function renderMe() {
+            const name = myName();
+            const photo = myPhoto();
+            paintAva($('sideAva'), name, photo);
+            paintAva($('topAva'), name, photo);
+            paintAva($('setAva'), name, photo);
+            if ($('sideName')) $('sideName').textContent = name;
+            if ($('sideMail')) $('sideMail').textContent = myEmail();
+            if ($('setName')) $('setName').textContent = name;
+            if ($('setRole')) $('setRole').textContent = myRole() || 'Должность не указана';
+            if ($('setMail')) $('setMail').textContent = myEmail();
+        }
+        function setTheme(t) { settings.theme = t; saveLocal(); applySettings(); }
+        function setLook(key, value) { settings[key] = value; saveLocal(); applySettings(); }
+        function updateCloudStatus(text, type = 'info') { const el = $('cloudStatus'); if (el) { el.textContent = text; el.className = 'cloud-status ' + (type === 'error' ? 'error' : type === 'ok' ? 'ok' : ''); } }
+
+        async function testFirebase() {
+            if (!window.FB || !window.FB.auth.currentUser) return;
+            try {
+                const snap = await window.FB.getCountFromServer(window.FB.collection(window.FB.db, 'materials'));
+                updateCloudStatus('☁️ Firebase подключён. Материалов: ' + snap.data().count, 'ok');
+                $('fbStatus').textContent = 'OK';
+            } catch (e) {
+                updateCloudStatus('❌ ' + e.message, 'error');
+                $('fbStatus').textContent = 'Ошибка: ' + e.message;
+            }
+        }
+
+        /* ================= AUTH ================= */
+        function showMsg(id, text) { const el = $(id); if (!el) return; el.textContent = text || ''; el.classList.toggle('show', !!text); }
+        function toggleAuthMode(mode) {
+            const isReg = mode === 'reg';
+            $('loginForm').classList.toggle('hidden', isReg);
+            $('registerForm').classList.toggle('hidden', !isReg);
+            $('authTitle').textContent = isReg ? 'Регистрация' : 'Вход в СтройУчёт';
+            $('authSub').textContent = isReg ? 'Создайте свой аккаунт' : 'Email и пароль Firebase';
+            showMsg('errBox', ''); showMsg('okBox', '');
+        }
+
+        $('loginForm').addEventListener('submit', async e => {
+            e.preventDefault(); showMsg('errBox', ''); showMsg('okBox', '');
+            if (!window.FB) return showMsg('errBox', 'Firebase не загружен');
+            const btn = $('loginBtn'); btn.disabled = true; btn.textContent = 'Вход...';
+            try { await window.FB.signInWithEmailAndPassword(window.FB.auth, $('emailInput').value.trim(), $('passInput').value); showMsg('okBox', '✅ Вход выполнен'); }
+            catch (err) { showMsg('errBox', err.message); }
+            finally { btn.disabled = false; btn.textContent = 'Войти'; }
+        });
+
+        $('registerForm').addEventListener('submit', async e => {
+            e.preventDefault(); showMsg('errBox', ''); showMsg('okBox', '');
+            if (!window.FB) return;
+            const name = $('regName').value.trim(), role = $('regRole').value.trim(), email = $('regEmail').value.trim(), pass = $('regPass').value;
+            if (pass.length < 6) return showMsg('errBox', 'Пароль от 6 символов');
+            const btn = $('regBtn'); btn.disabled = true; btn.textContent = 'Создание...';
+            try {
+                const cred = await window.FB.createUserWithEmailAndPassword(window.FB.auth, email, pass);
+                await window.FB.updateProfile(cred.user, { displayName: name });
+                await window.FB.setDoc(window.FB.doc(window.FB.db, 'users', cred.user.uid), {
+                    uid: cred.user.uid, name, role, email, createdAt: new Date().toISOString()
+                });
+                showMsg('okBox', '✅ Аккаунт создан! Входим...');
+                $('registerForm').reset(); toggleAuthMode('login'); $('emailInput').value = email;
+            } catch (err) { showMsg('errBox', err.message); }
+            finally { btn.disabled = false; btn.textContent = 'Зарегистрироваться'; }
+        });
+
+        async function logout() {
+            if (!confirm('Выйти из аккаунта?')) return;
+            try {
+                await window.FB.signOut(window.FB.auth);
+                localStorage.clear();
+                const dbs = await indexedDB.databases();
+                dbs.forEach(db => {
+                    if (db.name && db.name.includes('firebase')) {
+                        indexedDB.deleteDatabase(db.name);
+                    }
+                });
+                window.location.reload();
+            } catch (e) {
+                console.error('Ошибка выхода:', e);
+                toast('Ошибка выхода: ' + e.message);
+            }
+        }
+        $('logoutBtn').addEventListener('click', logout);
+
+        async function deleteOwnDocs(coll, uid) {
+            const q = window.FB.query(window.FB.collection(window.FB.db, coll), window.FB.where('from', '==', uid));
+            const snap = await window.FB.getDocs(q);
+            let batch = window.FB.writeBatch(window.FB.db);
+            let n = 0;
+            for (const d of snap.docs) {
+                batch.delete(d.ref);
+                n++;
+                if (n === 400) {
+                    await batch.commit();
+                    batch = window.FB.writeBatch(window.FB.db);
+                    n = 0;
+                }
+            }
+            if (n) await batch.commit();
+        }
+
+        async function deleteAccount() {
+            const user = window.FB && window.FB.auth && window.FB.auth.currentUser;
+            if (!user || !user.email) return toast('Сначала войдите');
+            const pass = ($('deleteAccountPass').value || '').trim();
+            if (!pass) return toast('Введите пароль');
+            const btn = $('confirmDeleteAccount');
+            if (btn) { btn.disabled = true; btn.textContent = 'Удаление...'; }
+            try {
+                const cred = window.FB.EmailAuthProvider.credential(user.email, pass);
+                await window.FB.reauthenticateWithCredential(user, cred);
+                const uid = user.uid;
+                try { await window.FB.deleteDoc(window.FB.doc(window.FB.db, 'users', uid)); } catch (e) { console.warn(e); }
+                try { await deleteOwnDocs('messages', uid); } catch (e) { console.warn(e); }
+                try { await deleteOwnDocs('group_messages', uid); } catch (e) { console.warn(e); }
+                await window.FB.deleteUser(user);
+                localStorage.clear();
+                window.location.reload();
+            } catch (e) {
+                const code = e && e.code || '';
+                if (code === 'auth/wrong-password' || code === 'auth/invalid-credential' || code === 'auth/invalid-login-credentials') toast('Неверный пароль');
+                else toast('Не удалилось: ' + (e.message || code || 'ошибка'));
+                if (btn) { btn.disabled = false; btn.textContent = 'Удалить навсегда'; }
+            }
+        }
+        if ($('openDeleteAccount')) $('openDeleteAccount').addEventListener('click', () => {
+            if ($('deleteAccountPass')) $('deleteAccountPass').value = '';
+            openModal('deleteAccountModal');
+        });
+        if ($('confirmDeleteAccount')) $('confirmDeleteAccount').addEventListener('click', deleteAccount);
+
+        function onAuth(user) {
+            if (user) {
+                $('authScreen').classList.add('hidden');
+                $('app').classList.remove('hidden');
+                $('passInput').value = '';
+                showMsg('okBox', ''); showMsg('errBox', '');
+                testFirebase();
+                syncAllData();
+                initChatListeners();
+                requestAndroidPermissions();
+                renderMe();
+            } else {
+                stopRealtime();
+                stopChatListeners();
+                $('app').classList.add('hidden');
+                $('authScreen').classList.remove('hidden');
+                activeChatUser = null;
+                chatMessages = [];
+                chatGroups = [];
+            }
+        }
+
+        /* ================= REALTIME SYNC ================= */
+        function stopRealtime() {
+            unsubscribers.forEach(u => { try { u(); } catch { } });
+            unsubscribers = [];
+        }
+
+        function syncAllData() {
+            if (!window.FB) return;
+            stopRealtime();
+            const { db, collection, onSnapshot, query, orderBy } = window.FB;
+
+            const bind = (collName, setter, sortFn) => {
+                const q = query(collection(db, collName));
+                const unsub = onSnapshot(q,
+                    snap => {
+                        const arr = snap.docs.map(d => ({ id: d.id, ...d.data() }));
+                        if (sortFn) arr.sort(sortFn);
+                        setter(arr);
+                        saveLocal();
+                        renderAll();
+                    },
+                    err => {
+                        console.error('snapshot error', collName, err);
+                        updateCloudStatus('❌ ' + collName + ': ' + err.message, 'error');
+                    }
+                );
+                unsubscribers.push(unsub);
+            };
+
+            bind('materials', v => materials = v, (a, b) => (b.updatedAt || '').localeCompare(a.updatedAt || ''));
+            bind('tools', v => tools = v, (a, b) => (b.updatedAt || '').localeCompare(a.updatedAt || ''));
+            bind('supplies', v => supplies = v, (a, b) => (b.updatedAt || '').localeCompare(a.updatedAt || ''));
+            bind('users', v => {
+                const me = currentUserId();
+                myProfile = v.find(u => u.uid === me || u.id === me) || null;
+                recipients = v.filter(u => u.uid && u.uid !== me);
+                renderMe();
+            }, (a, b) => (a.name || '').localeCompare(b.name || ''));
+
+            updateCloudStatus('☁️ Firebase: синхронизировано', 'ok');
+        }
+
+        /* ================= VIEW ROUTER ================= */
+        const VIEW_TITLES = { materials: 'Склад', tools: 'Инструмент', supply: 'Снабжение', cart: 'Заявка', chat: 'Чат', settings: 'Настройки' };
+        const VIEW_RENDER = { materials: () => renderMaterials(), tools: () => renderTools(), supply: () => renderSupplies(), cart: () => renderCart(), chat: () => renderChatUsers(), settings: () => { applySettings(); checkAppVersion(); renderMe(); } };
+        function switchView(v) {
+            document.querySelectorAll('.nav-item[data-view]').forEach(b => b.classList.toggle('active', b.dataset.view === v));
+            document.querySelectorAll('.view').forEach(el => el.classList.toggle('active', el.id === 'v-' + v));
+            $('pageTitle').textContent = VIEW_TITLES[v];
+            $('nPanel').classList.remove('open');
+            VIEW_RENDER[v]();
+        }
+        document.querySelectorAll('.nav-item[data-view]').forEach(b => b.addEventListener('click', () => switchView(b.dataset.view)));
+
+        /* ================= NOTIFICATIONS ================= */
+        function notificationsOn() { return settings.notify !== false; }
+        function showSystemNotice(title, body) {
+            if (!notificationsOn()) return;
+            try {
+                if (window.desktopApp && typeof window.desktopApp.notify === 'function') {
+                    window.desktopApp.notify(String(title || 'СтройУчёт'), String(body || ''));
+                    return;
+                }
+            } catch (e) { console.warn(e); }
+            try {
+                if (window.StroyNative && typeof window.StroyNative.notify === 'function') {
+                    window.StroyNative.notify(String(title || 'СтройУчёт'), String(body || ''));
+                    return;
+                }
+            } catch (e) { console.warn(e); }
+            try {
+                if (typeof Notification !== 'undefined' && Notification.permission === 'granted') {
+                    new Notification(title, { body });
+                }
+            } catch (e) { console.warn(e); }
+        }
+        function renderNotifs() {
+            const pending = supplies.filter(s => s.stage === 'pending');
+            const total = pending.length + chatNotices.length;
+            const badge = $('nBadge');
+            if (badge) {
+                if (total) { badge.textContent = total; badge.classList.remove('hidden'); }
+                else badge.classList.add('hidden');
+            }
+            const list = $('nList');
+            if (!list) return;
+            const chats = chatNotices.map(n => `
+    <div class="nitem unread">
+      <div class="nicon">💬</div>
+      <div class="nbody">
+        <div class="ntitle">${esc(n.title || 'Сообщение')}</div>
+        <div class="ntext">${esc(n.text || '')}</div>
+        <div class="ntime">${fmtDateTime(n.time)}</div>
+      </div>
+    </div>`).join('');
+            const orders = pending.map(s => `
+    <div class="nitem unread">
+      <div class="nicon">📦</div>
+      <div class="nbody">
+        <div class="ntitle">${esc(s.supplier || 'Заявка')}</div>
+        <div class="ntext">${esc((s.notes || '').slice(0, 80))}</div>
+        <div class="ntime">${fmtDateTime(s.date)}</div>
+      </div>
+    </div>`).join('');
+            list.innerHTML = (chats + orders) || '<div class="nempty">Нет новых уведомлений</div>';
+        }
+        function toggleNotif() { $('nPanel').classList.toggle('open'); }
+        $('notifBtn').addEventListener('click', toggleNotif);
+        $('notifBtn2').addEventListener('click', toggleNotif);
+        $('readAllBtn').addEventListener('click', () => { chatNotices = []; $('nPanel').classList.remove('open'); renderNotifs(); });
+
+        /* ================= MOBILE MENU + PERMISSIONS ================= */
+        function closeMobileSidebar() {
+            const sb = document.querySelector('.sidebar');
+            const ov = $('sidebarOverlay');
+            if (sb) sb.classList.remove('open');
+            if (ov) ov.classList.remove('show');
+        }
+        function openMobileSidebar() {
+            const sb = document.querySelector('.sidebar');
+            const ov = $('sidebarOverlay');
+            if (sb) sb.classList.add('open');
+            if (ov) ov.classList.add('show');
+        }
+        const menuBtn = $('mobileMenuBtn');
+        if (menuBtn) menuBtn.addEventListener('click', () => {
+            const sb = document.querySelector('.sidebar');
+            if (sb && sb.classList.contains('open')) closeMobileSidebar();
+            else openMobileSidebar();
+        });
+        const overlayEl = $('sidebarOverlay');
+        if (overlayEl) overlayEl.addEventListener('click', closeMobileSidebar);
+        document.querySelectorAll('.nav-item[data-view]').forEach(b => {
+            b.addEventListener('click', () => closeMobileSidebar());
+        });
+
+        function fitAppToScreen() {
+            const vv = window.visualViewport;
+            const h = Math.round((vv && vv.height) ? vv.height : window.innerHeight);
+            const y = Math.round((vv && vv.offsetTop) ? vv.offsetTop : 0);
+            document.documentElement.style.setProperty('--app-h', h + 'px');
+            const shift = y ? 'translateY(' + y + 'px)' : '';
+            const appEl = $('app');
+            const authEl = $('authScreen');
+            if (appEl) appEl.style.transform = shift;
+            if (authEl) authEl.style.transform = shift;
+        }
+        fitAppToScreen();
+        window.addEventListener('resize', fitAppToScreen);
+        if (window.visualViewport) {
+            window.visualViewport.addEventListener('resize', fitAppToScreen);
+            window.visualViewport.addEventListener('scroll', fitAppToScreen);
+        }
+
+        async function requestAndroidPermissions() {
+            try {
+                if (window.StroyNative && typeof window.StroyNative.requestPermissions === 'function') {
+                    window.StroyNative.requestPermissions();
+                }
+            } catch (e) { console.warn('native perms', e); }
+            try {
+                if (typeof Notification !== 'undefined' && Notification.permission === 'default') {
+                    await Notification.requestPermission();
+                }
+            } catch (e) { console.warn('notif permission', e); }
+        }
+
+        /* ================= МАТЕРИАЛЫ ================= */
+        let editMatId = null;
+        function openMatModal() {
+            editMatId = null;
+            $('matModalTitle').textContent = 'Добавить';
+            $('matForm').reset();
+            $('matQtyIn').value = 0; $('matQtyOut').value = 0; $('matPrice').value = 0;
+            openModal('matModal');
+        }
+        $('addMatBtn').addEventListener('click', openMatModal);
+        function matRest(m) { return (Number(m.qtyIn) || 0) - (Number(m.qtyOut) || 0); }
+
+        function renderMaterials() {
+            const q = ($('mSearch')?.value || '').toLowerCase().trim();
+            const cat = $('mFilter')?.value || 'all';
+            const filtered = materials.filter(m => (!q || (m.title + (m.content || '')).toLowerCase().includes(q)) && (cat === 'all' || m.category === cat));
+            $('mTotal').textContent = materials.length;
+            $('mCats').textContent = new Set(materials.map(m => m.category)).size;
+            $('mStockValue').textContent = fmtMoney(materials.reduce((s, m) => s + matRest(m) * (Number(m.price) || 0), 0));
+            $('mGrid').innerHTML = filtered.length ? filtered.map(m => {
+                const rest = matRest(m);
+                const isOwner = m.ownerId === currentUserId();
+                return `<div class="mcard">
+      <div class="ch"><div class="ct">${esc(m.title)}</div><span class="ccat">${esc(m.category)}</span></div>
+      <div class="mrow">
+        <div class="mbox"><div class="ml">Пришло</div><div class="mv">${m.qtyIn} ${esc(m.unit)}</div></div>
+        <div class="mbox"><div class="ml">Расход</div><div class="mv">${m.qtyOut} ${esc(m.unit)}</div></div>
+      </div>
+      <div class="mbox wide"><div class="ml">Остаток</div><div class="mrest">${rest} ${esc(m.unit)}</div></div>
+      <div class="mdesc">${esc(m.content)}</div>
+      <div class="ca">
+        <button data-act="m-history" data-id="${m.id}">📜 История</button>
+        ${isOwner ? `
+          <button class="bspend" data-act="m-spend" data-id="${m.id}">➖ Расход</button>
+          <button data-act="m-edit" data-id="${m.id}">✏️</button>
+          <button class="bdl" data-act="m-del" data-id="${m.id}">🗑</button>
+        ` : '<span style="font-size:0.75rem; color:var(--text3); font-weight:600">Чужая запись</span>'}
+      </div>
+    </div>`;
+            }).join('') : '<div class="empty"><div class="ic">📦</div><h3>Склад пуст</h3></div>';
+        }
+
+        function editMat(id) {
+            const m = materials.find(x => x.id === id); if (!m) return;
+            editMatId = id;
+            $('matModalTitle').textContent = 'Ред.';
+            $('matTitle').value = m.title;
+            $('matCat').value = m.category;
+            $('matUnit').value = m.unit;
+            $('matQtyIn').value = m.qtyIn;
+            $('matQtyOut').value = m.qtyOut;
+            $('matPrice').value = m.price;
+            $('matContent').value = m.content;
+            openModal('matModal');
+        }
+        async function delMat(id) {
+            if (!confirm('Удалить?')) return;
+            materials = materials.filter(x => x.id !== id);
+            saveLocal(); renderMaterials();
+            await deleteCloud('materials', id);
+        }
+
+        let spendMatId = null;
+        function openSpend(id) {
+            spendMatId = id;
+            const m = materials.find(x => x.id === id);
+            $('spendName').value = m.title;
+            $('spendQty').value = '';
+            openModal('spendModal');
+        }
+
+        function openHistory(id) {
+            const m = materials.find(x => x.id === id); if (!m) return;
+            const history = m.history || [];
+            if (!history.length) {
+                $('historyContent').innerHTML = '<p style="color:var(--text3)">Нет записей о приходах.</p>';
+            } else {
+                $('historyContent').innerHTML = '<table style="width:100%;border-collapse:collapse;text-align:left;">'
+                    + '<tr style="border-bottom:1px solid var(--glass-border)"><th style="padding:8px 0">Дата</th><th>Кол-во</th></tr>'
+                    + history.map(h => `<tr style="border-bottom:1px solid var(--glass-border)"><td style="padding:8px 0">${fmtDateTime(h.date)}</td><td>+${h.qty} ${esc(m.unit)}</td></tr>`).join('')
+                    + '</table>';
+            }
+            openModal('historyModal');
+        }
+
+        $('matForm').addEventListener('submit', async e => {
+            e.preventDefault();
+            const newQtyIn = Number($('matQtyIn').value);
+            const data = {
+                id: editMatId || genId(),
+                title: $('matTitle').value.trim(),
+                category: $('matCat').value,
+                unit: $('matUnit').value,
+                qtyIn: newQtyIn,
+                qtyOut: Number($('matQtyOut').value),
+                price: Number($('matPrice').value),
+                content: $('matContent').value.trim(),
+                ownerId: currentUserId()
+            };
+
+            if (editMatId) {
+                const m = materials.find(x => x.id === editMatId);
+                if (m) {
+                    const history = m.history ? [...m.history] : [];
+                    if (newQtyIn > (m.qtyIn || 0)) {
+                        history.unshift({ date: new Date().toISOString(), qty: newQtyIn - (m.qtyIn || 0) });
+                    }
+                    data.history = history;
+                }
+            } else {
+                data.history = newQtyIn > 0 ? [{ date: new Date().toISOString(), qty: newQtyIn }] : [];
+            }
+
+            const idx = materials.findIndex(x => x.id === data.id);
+            if (idx !== -1) materials[idx] = { ...materials[idx], ...data };
+            else materials.push(data);
+            saveLocal(); renderMaterials();
+
+            await saveCloud('materials', data);
+            closeModal('matModal');
+        });
+
+        $('spendForm').addEventListener('submit', async e => {
+            e.preventDefault();
+            const m = materials.find(x => x.id === spendMatId); if (!m) return;
+            const q = Number($('spendQty').value);
+            if (q > matRest(m)) return toast('Больше остатка');
+            const updated = { ...m, qtyOut: (Number(m.qtyOut) || 0) + q };
+            Object.assign(m, updated);
+            saveLocal(); renderMaterials();
+            await saveCloud('materials', updated);
+            closeModal('spendModal');
+        });
+
+        /* ================= ИНСТРУМЕНТЫ ================= */
+        let editToolId = null;
+        function fillRepairManSelect() {
+            const sel = $('toolRepairMan'); if (!sel) return;
+            const val = sel.value;
+            sel.innerHTML = '<option value="">-- Не выбран --</option>'
+                + recipients.map(r => `<option value="${r.id}">${esc(r.name)}</option>`).join('');
+            if (val) sel.value = val;
+        }
+        function openToolModal() {
+            editToolId = null;
+            $('toolModalTitle').textContent = 'Добавить';
+            $('toolForm').reset();
+            fillRepairManSelect();
+            openModal('toolModal');
+        }
+        $('addToolBtn').addEventListener('click', openToolModal);
+
+        function renderTools() {
+            fillRepairManSelect();
+            const q = ($('tSearch')?.value || '').toLowerCase().trim();
+            const f = $('tFilter')?.value || 'all';
+            const filtered = tools.filter(t => (!q || (t.name + (t.worker || '')).toLowerCase().includes(q)) && (f === 'all' || t.state === f));
+            $('tTotal').textContent = tools.length;
+            $('tOk').textContent = tools.filter(t => t.state === 'ok').length;
+            $('tIssued').textContent = tools.filter(t => t.worker).length;
+            $('tRepair').textContent = tools.filter(t => t.state === 'repair').length;
+            $('tGrid').innerHTML = filtered.length ? filtered.map(t => {
+                const r = recipients.find(x => x.id === t.repairMan);
+                const isOwner = t.ownerId === currentUserId();
+                const stateLabel = { warehouse: 'На складе', ok: 'Исправен', repair: 'Ремонт' }[t.state] || t.state;
+                return `<div class="tcard st-${t.state}">
+      <div class="ch"><div class="ct">${esc(t.name)}</div><span class="status-badge sb-${t.state}">${stateLabel}</span></div>
+      <div class="mrow">
+        <div class="mbox"><div class="ml">Инв.</div><div class="mv">${esc(t.inv) || '—'}</div></div>
+        <div class="mbox"><div class="ml">Объект</div><div class="mv">${esc(t.object) || '—'}</div></div>
+      </div>
+      <div class="mbox wide"><div class="ml">Рабочий</div><div class="mv">${esc(t.worker) || '—'}</div></div>
+      <div class="mbox wide" style="margin-top:8px"><div class="ml">Отв. ремонт</div><div class="mv">${r ? esc(r.name) : '—'}</div></div>
+      <div class="ca">
+        ${isOwner ? `
+          <button data-act="t-toggle" data-id="${t.id}">${t.state === 'repair' ? '✅' : '🔧'}</button>
+          <button data-act="t-edit" data-id="${t.id}">✏️</button>
+          <button class="bdl" data-act="t-del" data-id="${t.id}">🗑</button>
+        ` : '<span style="font-size:0.75rem; color:var(--text3); font-weight:600">Чужая запись</span>'}
+      </div>
+    </div>`;
+            }).join('') : '<div class="empty"><div class="ic">🔧</div><h3>Нет инструментов</h3></div>';
+        }
+
+        function editTool(id) {
+            const t = tools.find(x => x.id === id); if (!t) return;
+            editToolId = id;
+            $('toolName').value = t.name; $('toolInv').value = t.inv; $('toolObject').value = t.object;
+            $('toolWorker').value = t.worker; $('toolState').value = t.state; $('toolNotes').value = t.notes;
+            fillRepairManSelect(); $('toolRepairMan').value = t.repairMan || '';
+            openModal('toolModal');
+        }
+        async function delTool(id) {
+            if (!confirm('Удалить?')) return;
+            tools = tools.filter(x => x.id !== id);
+            saveLocal(); renderTools();
+            await deleteCloud('tools', id);
+        }
+        async function toggleRepairState(id) {
+            const t = tools.find(x => x.id === id); if (!t) return;
+            if (t.state === 'repair') {
+                t.state = 'ok';
+            } else {
+                if (!t.repairMan) return toast('Выберите отв. за ремонт');
+                t.state = 'repair';
+            }
+            saveLocal(); renderTools();
+            await saveCloud('tools', t);
+        }
+
+        $('toolForm').addEventListener('submit', async e => {
+            e.preventDefault();
+            const data = {
+                id: editToolId || genId(),
+                name: $('toolName').value.trim(),
+                inv: $('toolInv').value.trim(),
+                object: $('toolObject').value.trim(),
+                worker: $('toolWorker').value.trim(),
+                repairMan: $('toolRepairMan').value,
+                state: $('toolState').value,
+                notes: $('toolNotes').value.trim(),
+                ownerId: currentUserId()
+            };
+            const idx = tools.findIndex(x => x.id === data.id);
+            if (idx !== -1) tools[idx] = { ...tools[idx], ...data };
+            else tools.push(data);
+            saveLocal(); renderTools();
+            await saveCloud('tools', data);
+            closeModal('toolModal');
+        });
+
+        /* ================= СНАБЖЕНИЕ ================= */
+        const STAGES = {
+            'pending': '⏳ На согласовании', 'contract-negotiation': '📝 Договор', 'contract-signed': '✍️ Заключён',
+            'order-placed': '📦 Оформлен', 'production': '🏭 Производство', 'delivery': '🚚 Доставка',
+            'received': '✅ Получено', 'rejected': '❌ Отклонено'
+        };
+        let editSupId = null;
+        function openSupModal() { editSupId = null; $('supForm').reset(); openModal('supModal'); }
+        $('addSupBtn').addEventListener('click', openSupModal);
+
+        function renderSupplies() {
+            const q = ($('supSearch')?.value || '').toLowerCase().trim();
+            const f = $('supFilter')?.value || 'all';
+            const filtered = supplies.filter(s => (!q || (s.supplier || '').toLowerCase().includes(q)) && (f === 'all' || s.stage === f));
+            $('supList').innerHTML = filtered.length ? filtered.map(s => `
+    <div class="sup ${s.urgent ? 'urg' : ''} ${s.fromCart ? 'from-cart' : ''}">
+      <div class="otop">
+        <div>
+          <div class="otitle">${esc(s.supplier)} ${s.urgent ? '<span style="color:var(--danger);font-size:0.8em">🔥 СРОЧНО</span>' : ''}</div>
+          ${s.fromCart ? '<div style="font-size:.8rem;color:var(--accent);font-weight:700">📥 Из заявки</div>' : ''}
+        </div>
+        <span class="stg stg-${s.stage}">${STAGES[s.stage] || s.stage}</span>
+      </div>
+      <div class="supinfo">
+        <div class="ii"><div class="il">Дата заказа</div><div class="iv">${fmtDate(s.date)}</div></div>
+        <div class="ii"><div class="il">Ожидаемая дата</div><div class="iv">${s.expectedDate ? fmtDate(s.expectedDate) : '—'}</div></div>
+        <div class="ii"><div class="il">Сумма</div><div class="iv price">${fmtMoney(s.price)}</div></div>
+      </div>
+      ${s.notes ? `<div class="supnotes">${esc(s.notes)}</div>` : ''}
+      <div class="supact">
+        ${s.stage === 'pending' ? `
+          <button class="bok" data-act="s-approve" data-id="${s.id}">✅ Согласовать</button>
+          <button class="bd" data-act="s-reject" data-id="${s.id}">❌ Отклонить</button>
+        ` : ''}
+        <button class="bs" data-act="s-edit" data-id="${s.id}">✏️</button>
+        <button class="bs" data-act="s-del" data-id="${s.id}">🗑</button>
+      </div>
+    </div>`).join('') : '<div class="empty"><div class="ic">📦</div><h3>Нет поставок</h3></div>';
+        }
+
+        async function setSupStage(id, stage) {
+            const s = supplies.find(x => x.id === id); if (!s) return;
+            s.stage = stage;
+            saveLocal(); renderSupplies(); renderNotifs();
+            await saveCloud('supplies', s);
+        }
+        function editSup(id) {
+            const s = supplies.find(x => x.id === id); if (!s) return;
+            editSupId = id;
+            $('supSupplier').value = s.supplier; $('supStage').value = s.stage;
+            $('supDate').value = s.date; $('supPrice').value = s.price; $('supNotes').value = s.notes;
+            openModal('supModal');
+        }
+        async function delSup(id) {
+            if (!confirm('Удалить?')) return;
+            supplies = supplies.filter(x => x.id !== id);
+            saveLocal(); renderSupplies(); renderNotifs();
+            await deleteCloud('supplies', id);
+        }
+
+        $('supForm').addEventListener('submit', async e => {
+            e.preventDefault();
+            const data = {
+                id: editSupId || genId(),
+                supplier: $('supSupplier').value.trim(),
+                stage: $('supStage').value,
+                date: $('supDate').value,
+                price: Number($('supPrice').value),
+                notes: $('supNotes').value.trim()
+            };
+            const idx = supplies.findIndex(x => x.id === data.id);
+            if (idx !== -1) supplies[idx] = { ...supplies[idx], ...data };
+            else supplies.unshift(data);
+            saveLocal(); renderSupplies(); renderNotifs();
+            await saveCloud('supplies', data);
+            closeModal('supModal');
+        });
+
+        /* ================= ЗАЯВКА ================= */
+        function addCartItem() {
+            const name = $('cartItemName').value.trim();
+            if (!name) return;
+            cartItems.push({
+                id: genId(), name,
+                qty: Number($('cartItemQty').value) || 1,
+                unit: $('cartItemUnit').value,
+                price: Number($('cartItemPrice').value) || 0,
+                note: $('cartItemNote').value.trim()
+            });
+            saveLocal();
+            $('cartItemName').value = ''; $('cartItemNote').value = '';
+            renderCart();
+        }
+        $('addCartItemBtn').addEventListener('click', addCartItem);
+
+        function removeCartItem(id) { cartItems = cartItems.filter(x => x.id !== id); saveLocal(); renderCart(); }
+
+        function renderCart() {
+            $('cartItems').innerHTML = cartItems.length ? cartItems.map(i => `
+    <div class="citem">
+      <div><div class="cit">${esc(i.name)}</div><div class="cim">${i.qty} ${esc(i.unit)}</div></div>
+      <div class="cip">${fmtMoney(i.qty * i.price)}</div>
+      <button class="cir" data-act="c-del" data-id="${i.id}">✕</button>
+    </div>`).join('') : '<div class="cempty">Заявка пуста</div>';
+            $('cartCount').textContent = cartItems.length;
+            $('cartTotal').textContent = fmtMoney(cartItems.reduce((s, i) => s + i.qty * i.price, 0));
+            renderRecipients();
+        }
+
+        function renderRecipients() {
+            const list = $('recipientsList');
+            if (!list) return;
+            if (!recipients.length) { list.innerHTML = '<div class="cempty">Нет сотрудников</div>'; return; }
+            list.innerHTML = recipients.map(r => `
+    <div class="ropt ${selectedRecipient === r.id ? 'sel' : ''}" data-act="r-select" data-id="${r.id}">
+      <div class="rn">${esc(r.name)}<div class="rr">${esc(r.role) || ''}</div></div>
+    </div>`).join('');
+        }
+
+        async function sendCartToSupply() {
+            if (!cartItems.length) return toast('Заявка пуста');
+            if (!selectedRecipient) return toast('Выберите кому отправить');
+            const r = recipients.find(x => x.id === selectedRecipient); if (!r) return;
+
+            const isUrgent = $('cartUrgent').checked;
+            const expectedDate = $('cartDate').value;
+            const total = cartItems.reduce((s, i) => s + i.qty * i.price, 0);
+            const itemsText = cartItems.map(i => `• ${i.name} — ${i.qty} ${i.unit}`).join('\n');
+
+            const newSup = {
+                id: genId(),
+                supplier: r.name,
+                stage: 'pending',
+                date: new Date().toISOString().slice(0, 10),
+                expectedDate,
+                price: total,
+                responsible: r.name,
+                notes: 'Заявка:\n' + itemsText,
+                fromCart: true,
+                urgent: isUrgent,
+                senderId: r.id,
+                ownerId: currentUserId()
+            };
+
+            supplies.unshift(newSup);
+            saveLocal(); renderSupplies(); renderNotifs();
+            await saveCloud('supplies', newSup);
+
+            cartItems = []; saveLocal(); renderCart();
+            $('cartUrgent').checked = false; $('cartDate').value = '';
+            selectedRecipient = null;
+            toast('Отправлено');
+            switchView('supply');
+        }
+        $('sendCartBtn').addEventListener('click', sendCartToSupply);
+
+        /* ================= ЧАТ ================= */
+        function stopChatListeners() {
+            if (unsubUserMsgsIn) { try { unsubUserMsgsIn(); } catch { } unsubUserMsgsIn = null; }
+            if (unsubUserMsgsOut) { try { unsubUserMsgsOut(); } catch { } unsubUserMsgsOut = null; }
+            if (unsubGroups) { try { unsubGroups(); } catch { } unsubGroups = null; }
+            Object.values(groupListeners).forEach(u => { try { u(); } catch { } });
+            groupListeners = {};
+            Object.keys(chatPrimed).forEach(k => delete chatPrimed[k]);
+        }
+
+        function applyChatSnap(snap, primeKey) {
+            const first = !chatPrimed[primeKey];
+            snap.docChanges().forEach(ch => {
+                const msg = { id: ch.doc.id, ...ch.doc.data() };
+                if (ch.type === 'added') {
+                    if (!chatMessages.find(m => m.id === msg.id)) chatMessages.push(msg);
+                    if (!first) maybeNotify(msg);
+                } else if (ch.type === 'modified') {
+                    const i = chatMessages.findIndex(m => m.id === msg.id);
+                    if (i !== -1) chatMessages[i] = msg;
+                    else chatMessages.push(msg);
+                } else if (ch.type === 'removed') {
+                    chatMessages = chatMessages.filter(m => m.id !== msg.id);
+                }
+            });
+            chatPrimed[primeKey] = true;
+        }
+
+        function maybeNotify(msg) {
+            const me = currentUserId();
+            if (!msg || !msg.id || msg.from === me || notifiedMsgIds.has(msg.id)) return;
+            const forMe = msg.to === me || !!msg.groupId;
+            if (!forMe) return;
+            notifiedMsgIds.add(msg.id);
+            const looking = document.hasFocus() && document.visibilityState === 'visible' && (
+                (activeChatType === 'user' && msg.from === activeChatUser && msg.to === me) ||
+                (activeChatType === 'group' && msg.groupId === activeChatUser)
+            );
+            const title = String(msg.fromName || 'СтройУчёт');
+            const body = String(msg.text || (msg.file ? 'Вложение' : 'Новое сообщение'));
+            chatNotices.unshift({ id: msg.id, title, text: body, time: msg.time });
+            chatNotices = chatNotices.slice(0, 30);
+            renderNotifs();
+            if (looking) return;
+            showSystemNotice(title, body);
+        }
+
+        function chatQueryError(label, err) {
+            console.error(label, err);
+            const code = err && (err.code || err.message) || 'ошибка';
+            toast('Чат (' + label + '): ' + code);
+        }
+
+        function initChatListeners() {
+            if (!window.FB) return;
+            stopChatListeners();
+            notifiedMsgIds.clear();
+            const { db, collection, onSnapshot, query, where } = window.FB;
+            const me = currentUserId();
+            if (!me || me === 'guest') return;
+
+            // Без orderBy: составной индекс Firestore не нужен, иначе слушатель падает и сообщения не приходят.
+            const qIn = query(collection(db, 'messages'), where('to', '==', me));
+            unsubUserMsgsIn = onSnapshot(qIn, snap => {
+                applyChatSnap(snap, 'in');
+                if (activeChatType === 'user') renderChatMessages();
+                renderChatUsers();
+            }, err => chatQueryError('входящие', err));
+
+            const qOut = query(collection(db, 'messages'), where('from', '==', me));
+            unsubUserMsgsOut = onSnapshot(qOut, snap => {
+                applyChatSnap(snap, 'out');
+                if (activeChatType === 'user') renderChatMessages();
+                renderChatUsers();
+            }, err => chatQueryError('исходящие', err));
+
+            unsubGroups = onSnapshot(collection(db, 'groups'), snap => {
+                chatGroups = snap.docs.map(d => ({ id: d.id, ...d.data() }));
+                chatGroups.forEach(group => {
+                    if (group.members?.includes(me) && !groupListeners[group.id]) {
+                        const qGroupMsgs = query(collection(db, 'group_messages'), where('groupId', '==', group.id));
+                        groupListeners[group.id] = onSnapshot(qGroupMsgs, ms => {
+                            applyChatSnap(ms, 'g:' + group.id);
+                            if (activeChatType === 'group' && activeChatUser === group.id) renderChatMessages();
+                            renderChatUsers();
+                        }, err => chatQueryError('группа', err));
+                    }
+                });
+                renderChatUsers();
+            }, err => chatQueryError('группы', err));
+        }
+
+        function chatPreview(m) {
+            if (!m) return 'Пока нет сообщений';
+            const mine = m.from === currentUserId();
+            let text = m.text || 'Вложение';
+            if (m.file && String(m.file.type || '').startsWith('audio/')) text = 'Голосовое';
+            else if (m.file && String(m.file.type || '').startsWith('image/')) text = 'Фото';
+            return (mine ? 'Вы: ' : '') + text;
+        }
+        function renderChatUsers() {
+            const list = $('chatUsersList'); if (!list) return;
+            const me = currentUserId();
+            let unreadTotal = 0, html = '';
+
+            recipients.forEach(u => {
+                if (!u.uid) return;
+                const thread = chatMessages.filter(m => (m.from === me && m.to === u.uid) || (m.from === u.uid && m.to === me))
+                    .sort((a, b) => new Date(a.time) - new Date(b.time));
+                const unread = thread.filter(m => m.from === u.uid && !m.read).length;
+                unreadTotal += unread;
+                const isActive = activeChatType === 'user' && activeChatUser === u.uid;
+                const last = thread[thread.length - 1];
+                html += `<div class="chat-user ${isActive ? 'active' : ''}" data-act="open-user" data-id="${u.uid}">
+      <div class="chat-user-avatar" style="${u.photo ? 'background-image:url(\'' + u.photo + '\');color:transparent' : ''}">${esc((u.name || '?').charAt(0).toUpperCase())}</div>
+      <div class="chat-user-info"><div class="chat-user-name">${esc(u.name)}</div><div class="chat-user-role">${esc(chatPreview(last))}</div></div>
+      ${unread ? `<div class="chat-unread">${unread}</div>` : `<div class="chat-user-role" style="flex-shrink:0">${last ? fmtClock(last.time) : ''}</div>`}
+    </div>`;
+            });
+
+            chatGroups.forEach(g => {
+                if (!g.members?.includes(me)) return;
+                const thread = chatMessages.filter(m => m.groupId === g.id).sort((a, b) => new Date(a.time) - new Date(b.time));
+                const unread = thread.filter(m => m.from !== me && !m.read).length;
+                unreadTotal += unread;
+                const isActive = activeChatType === 'group' && activeChatUser === g.id;
+                const last = thread[thread.length - 1];
+                html += `<div class="chat-user ${isActive ? 'active' : ''}" data-act="open-group" data-id="${g.id}">
+      <div class="chat-user-avatar" style="background:var(--warning)">Г</div>
+      <div class="chat-user-info"><div class="chat-user-name">${esc(g.name)}</div><div class="chat-user-role">${esc(chatPreview(last))}</div></div>
+      ${unread ? `<div class="chat-unread">${unread}</div>` : ''}
+    </div>`;
+            });
+
+            list.innerHTML = html || '<div class="cempty">Пока нет сотрудников. Второй человек должен войти в приложение.</div>';
+            const badge = $('chatBadge');
+            if (badge) {
+                if (unreadTotal > 0) { badge.textContent = unreadTotal; badge.classList.remove('hidden'); }
+                else badge.classList.add('hidden');
+            }
+        }
+
+        function openChatThread() {
+            const chatC = document.querySelector('.chat-container');
+            if (chatC) chatC.classList.add('chat-open');
+        }
+
+        function closeChatThread() {
+            stopVoice(true);
+            cancelEditMessage();
+            activeChatUser = null;
+            const chatC = document.querySelector('.chat-container');
+            if (chatC) chatC.classList.remove('chat-open');
+            renderChatUsers();
+            const mainArea = $('chatMainArea');
+            if (mainArea) mainArea.innerHTML = `<div class="chat-empty"><div style="font-size:3rem;margin-bottom:10px">💬</div><div>Выберите чат</div></div>`;
+        }
+
+        async function selectChatUser(id, type) {
+            stopVoice(true);
+            cancelEditMessage();
+            activeChatUser = id;
+            activeChatType = type;
+            openChatThread();
+            const me = currentUserId();
+            const toMark = [];
+            chatMessages.forEach(m => {
+                if (type === 'user' && m.from === id && m.to === me && !m.read) { m.read = true; toMark.push({ coll: 'messages', id: m.id }); }
+                if (type === 'group' && m.groupId === id && m.from !== me && !m.read) {
+                    m.read = true;
+                    toMark.push({ coll: 'group_messages', id: m.id });
+                }
+            });
+            renderChatUsers();
+            renderChatMessages();
+            if (window.FB && toMark.length) {
+                try {
+                    const batch = window.FB.writeBatch(window.FB.db);
+                    toMark.forEach(x => batch.update(window.FB.doc(window.FB.db, x.coll, x.id), { read: true }));
+                    await batch.commit();
+                } catch (e) { console.warn('mark read failed', e); }
+            }
+        }
+
+        function threadMessages() {
+            const me = currentUserId();
+            return chatMessages
+                .filter(m => (activeChatType === 'user' && ((m.from === me && m.to === activeChatUser) || (m.from === activeChatUser && m.to === me)))
+                    || (activeChatType === 'group' && m.groupId === activeChatUser))
+                .sort((a, b) => new Date(a.time) - new Date(b.time));
+        }
+
+        function renderChatMessages() {
+            const mainArea = $('chatMainArea');
+            if (!mainArea || !activeChatUser) return;
+            openChatThread();
+            let title = '', subtitle = '';
+            if (activeChatType === 'user') {
+                const user = recipients.find(r => r.uid === activeChatUser);
+                title = user ? user.name : 'Сотрудник';
+                subtitle = (user && user.role ? user.role + ' · ' : '') + 'ваши сообщения справа';
+            } else {
+                const group = chatGroups.find(g => g.id === activeChatUser);
+                title = group ? group.name : 'Группа';
+                subtitle = 'Группа · ваши сообщения справа';
+            }
+            const threadKey = activeChatType + ':' + activeChatUser;
+            const msgs = threadMessages();
+            const peer = activeChatType === 'user' ? recipients.find(r => r.uid === activeChatUser) : null;
+            const existing = $('chatMessagesBox');
+            if (existing && existing.dataset.thread === threadKey && $('chatInput')) {
+                const draft = $('chatInput').value;
+                const focused = document.activeElement && document.activeElement.id === 'chatInput';
+                existing.innerHTML = renderThread(msgs);
+                existing.scrollTop = existing.scrollHeight;
+                const titleEl = $('chatThreadTitle');
+                const subEl = $('chatThreadSub');
+                if (titleEl) titleEl.textContent = title;
+                if (subEl) subEl.textContent = subtitle;
+                paintAva($('chatThreadAva'), title, peer && peer.photo);
+                if (draft && !editingMessageId) $('chatInput').value = draft;
+                if (focused) $('chatInput').focus();
+                return;
+            }
+
+            mainArea.innerHTML = `
+    <div class="chat-header">
+      <button type="button" class="chat-back-btn" id="chatBackBtn" aria-label="Назад">←</button>
+      <div class="chat-user-avatar" id="chatThreadAva">${esc(title.charAt(0).toUpperCase())}</div>
+      <div style="min-width:0"><div id="chatThreadTitle" style="font-weight:800;font-size:1.05rem">${esc(title)}</div>
+      <div id="chatThreadSub" style="font-size:.8rem;color:var(--text2);font-weight:600">${esc(subtitle)}</div></div>
+    </div>
+    <div class="chat-messages" id="chatMessagesBox" data-thread="${threadKey}">
+      ${renderThread(msgs)}
+    </div>
+    <div class="chat-input-area" style="flex-direction:column;align-items:stretch">
+      <div class="edit-bar hidden" id="editBar">
+        <div class="edit-copy"><small>Редактирование</small><div class="edit-preview" id="editPreview"></div></div>
+        <button type="button" class="edit-cancel" id="editCancel">Отмена</button>
+      </div>
+      <div class="rec-bar hidden" id="recBar">
+        <button type="button" class="rec-cancel" id="recCancel">Отмена</button>
+        <div class="rec-mid">
+          <span class="rec-dot"></span>
+          <span id="recTime">0:00</span>
+          <span class="rec-waves"><i></i><i></i><i></i><i></i><i></i></span>
+          <span>Запись</span>
+        </div>
+        <button type="button" class="rec-send" id="recSend" aria-label="Отправить">➤</button>
+      </div>
+      <div class="composer-row" id="composerRow">
+        <label class="attach-btn" for="chatFileInput">📎</label>
+        <input type="file" id="chatFileInput" class="file-input" accept="image/*,audio/*,.pdf,.doc,.docx,.xls,.xlsx,.txt">
+        <button type="button" class="icon-btn" id="voiceRecordBtn" title="Голосовое">🎤</button>
+        <input type="text" id="chatInput" placeholder="Сообщение..." enterkeyhint="send" autocomplete="off">
+        <button type="button" id="chatSendBtn">➤</button>
+      </div>
+    </div>`;
+
+            paintAva($('chatThreadAva'), title, peer && peer.photo);
+            $('chatSendBtn').addEventListener('click', sendChatMessage);
+            $('chatInput').addEventListener('keydown', e => { if (e.key === 'Enter') { e.preventDefault(); sendChatMessage(); } });
+            $('chatFileInput').addEventListener('change', sendChatFile);
+            $('voiceRecordBtn').addEventListener('click', toggleVoiceRecord);
+            $('chatBackBtn').addEventListener('click', closeChatThread);
+            $('editCancel').addEventListener('click', cancelEditMessage);
+            $('recCancel').addEventListener('click', () => stopVoice(true));
+            $('recSend').addEventListener('click', () => stopVoice(false));
+            const box = $('chatMessagesBox');
+            if (box) box.scrollTop = box.scrollHeight;
+        }
+
+        function renderThread(msgs) {
+            if (!msgs.length) return '<div class="chat-hint">Напишите первое сообщение внизу. Свои пузыри справа, чужие слева. На своём сообщении нажмите ⋯, чтобы изменить или удалить.</div>';
+            let html = '';
+            let lastDay = '';
+            msgs.forEach(m => {
+                const day = dayLabel(m.time);
+                if (day && day !== lastDay) {
+                    html += `<div class="msg-day">${esc(day)}</div>`;
+                    lastDay = day;
+                }
+                html += renderMessage(m);
+            });
+            return html;
+        }
+
+        function renderMessage(m) {
+            const isMine = m.from === currentUserId();
+            const more = isMine ? `<button type="button" class="msg-more" data-act="m-msg-menu" data-id="${m.id}" aria-label="Действия">⋯</button>` : '';
+            const who = isMine ? 'Вы' : esc(m.fromName || 'Сотрудник');
+            let content = '';
+            if (m.file) {
+                if ((m.file.type || '').startsWith('image/')) {
+                    content = `<img src="${m.file.data}" data-act="open-img" data-src="${m.file.data}" style="max-width:100%;border-radius:10px;margin-top:5px;cursor:pointer">`;
+                } else if ((m.file.type || '').startsWith('audio/')) {
+                    content = `<div class="file-msg">Голосовое</div><audio controls src="${m.file.data}" style="width:100%;margin-top:6px"></audio>`;
+                } else {
+                    content = `<div class="file-msg">📄 ${esc(m.file.name)} <a href="${m.file.data}" download="${esc(m.file.name)}" style="color:inherit;text-decoration:underline">Скачать</a></div>`;
+                }
+            }
+            const mark = isMine ? (m.read ? ' прочитано' : ' отправлено') : '';
+            return `<div class="msg ${isMine ? 'msg-out' : 'msg-in'}" data-msgid="${m.id}">
+    ${more}
+    <div class="msg-who">${who}</div>
+    ${m.text ? esc(m.text) : ''}
+    ${content}
+    <div class="msg-time">${m.isEdited ? '<span class="msg-edited">изменено</span>' : ''}${fmtClock(m.time)}${mark}</div>
+  </div>`;
+        }
+
+        function buildOutgoing(extra) {
+            const msg = Object.assign({
+                from: currentUserId(),
+                fromName: currentUserName(),
+                time: new Date().toISOString(),
+                read: false
+            }, extra);
+            if (activeChatType === 'user') {
+                msg.to = activeChatUser;
+                msg.pair = [currentUserId(), activeChatUser].sort().join('_');
+            } else {
+                msg.groupId = activeChatUser;
+            }
+            return msg;
+        }
+
+        async function saveChatDoc(msgData, tempId) {
+            const coll = activeChatType === 'user' ? 'messages' : 'group_messages';
+            const id = tempId || genId();
+            await window.FB.setDoc(window.FB.doc(window.FB.db, coll, id), msgData);
+            return id;
+        }
+
+        function cancelEditMessage() {
+            editingMessageId = null;
+            const bar = $('editBar');
+            if (bar) bar.classList.add('hidden');
+            const input = $('chatInput');
+            if (input) { input.value = ''; input.placeholder = 'Сообщение...'; }
+        }
+
+        function beginEditMessage(id) {
+            const m = chatMessages.find(x => x.id === id);
+            if (!m || m.from !== currentUserId()) return;
+            editingMessageId = id;
+            const bar = $('editBar');
+            if (bar) bar.classList.remove('hidden');
+            if ($('editPreview')) $('editPreview').textContent = m.text || 'Сообщение';
+            const input = $('chatInput');
+            if (input) {
+                input.value = m.text || '';
+                input.placeholder = 'Новый текст...';
+                input.focus();
+            }
+        }
+
+        async function sendChatMessage() {
+            const input = $('chatInput'); if (!input) return;
+            const text = input.value.trim();
+            if (!text || !activeChatUser) return;
+            if (!window.FB || !window.FB.auth.currentUser) return toast('Нет подключения. Войдите снова.');
+            if (editingMessageId) {
+                const id = editingMessageId;
+                const m = chatMessages.find(x => x.id === id);
+                cancelEditMessage();
+                if (!m) return;
+                m.text = text;
+                m.isEdited = true;
+                renderChatMessages();
+                const coll = activeChatType === 'user' ? 'messages' : 'group_messages';
+                try { await window.FB.updateDoc(window.FB.doc(window.FB.db, coll, id), { text, isEdited: true }); }
+                catch (e) { toast('Не изменилось: ' + (e.message || e.code || 'ошибка')); }
+                return;
+            }
+            const btn = $('chatSendBtn');
+            if (btn) btn.disabled = true;
+            input.value = '';
+            const tempId = genId();
+            const msgData = buildOutgoing({ text });
+            chatMessages.push({ id: tempId, ...msgData });
+            renderChatMessages();
+            try {
+                await saveChatDoc(msgData, tempId);
+            } catch (e) {
+                console.error('sendChatMessage', e);
+                chatMessages = chatMessages.filter(m => m.id !== tempId);
+                renderChatMessages();
+                toast('Не отправилось: ' + (e.message || e.code || 'нет связи'));
+                const again = $('chatInput');
+                if (again) again.value = text;
+            } finally {
+                const b = $('chatSendBtn');
+                if (b) b.disabled = false;
+            }
+        }
+
+        async function deleteChatMessage(id) {
+            const m = chatMessages.find(x => x.id === id);
+            if (!m || m.from !== currentUserId()) return;
+            chatMessages = chatMessages.filter(x => x.id !== id);
+            if (editingMessageId === id) cancelEditMessage();
+            renderChatMessages();
+            if (window.FB) {
+                const coll = m.groupId ? 'group_messages' : 'messages';
+                try { await window.FB.deleteDoc(window.FB.doc(window.FB.db, coll, id)); }
+                catch (e) { toast('Не удалилось: ' + (e.message || e.code || 'ошибка')); }
+            }
+        }
+
+        function sendChatFile(event) {
+            const file = event.target.files && event.target.files[0];
+            if (!file || !activeChatUser) return;
+            if (!window.FB || !window.FB.auth.currentUser) { toast('Нет подключения'); event.target.value = ''; return; }
+            if (file.size > 700000) { toast('Файл слишком большой (макс ~700 КБ)'); event.target.value = ''; return; }
+            const reader = new FileReader();
+            reader.onload = async e => {
+                const data = String(e.target.result || '');
+                if (data.length > 950000) { toast('Файл не влезает в сообщение'); return; }
+                const msgData = buildOutgoing({
+                    text: '📎 ' + file.name,
+                    file: { name: file.name, type: file.type || 'application/octet-stream', data }
+                });
+                const id = genId();
+                chatMessages.push({ id, ...msgData });
+                renderChatMessages();
+                try { await saveChatDoc(msgData, id); }
+                catch (err) {
+                    chatMessages = chatMessages.filter(m => m.id !== id);
+                    renderChatMessages();
+                    toast('Не отправилось: ' + (err.message || err.code || 'ошибка'));
+                }
+            };
+            reader.readAsDataURL(file);
+            event.target.value = '';
+        }
+
+        /* --- ЛОГИКА ГОЛОСОВЫХ СООБЩЕНИЙ В ЧАТЕ --- */
+        let mediaRecorder;
+        let audioChunks = [];
+        let voiceDiscard = false;
+        let recTimer = null;
+        let recStarted = 0;
+        function preferredAudioType() {
+            const types = ['audio/webm;codecs=opus', 'audio/webm', 'audio/mp4', 'audio/aac', 'audio/ogg;codecs=opus'];
+            if (typeof MediaRecorder === 'undefined' || !MediaRecorder.isTypeSupported) return '';
+            for (const t of types) {
+                try { if (MediaRecorder.isTypeSupported(t)) return t; } catch { /* ignore */ }
+            }
+            return '';
+        }
+        function fmtRec(ms) {
+            const s = Math.max(0, Math.floor(ms / 1000));
+            return Math.floor(s / 60) + ':' + String(s % 60).padStart(2, '0');
+        }
+        function showRec(on) {
+            const bar = $('recBar');
+            const row = $('composerRow');
+            if (bar) bar.classList.toggle('hidden', !on);
+            if (row) row.classList.toggle('hidden', on);
+        }
+        function stopVoice(discard) {
+            voiceDiscard = !!discard;
+            if (recTimer) { clearInterval(recTimer); recTimer = null; }
+            if (mediaRecorder && mediaRecorder.state === 'recording') mediaRecorder.stop();
+            else showRec(false);
+        }
+        async function toggleVoiceRecord() {
+            if (!activeChatUser) return toast('Сначала откройте чат');
+            if (mediaRecorder && mediaRecorder.state === 'recording') return;
+            try {
+                if (window.StroyNative && typeof window.StroyNative.hasMic === 'function' && window.StroyNative.hasMic() === false) {
+                    if (typeof window.StroyNative.requestPermissions === 'function') window.StroyNative.requestPermissions();
+                    toast('Разрешите микрофон и нажмите 🎤 ещё раз');
+                    return;
+                }
+            } catch (e) { console.warn(e); }
+            try {
+                const stream = await navigator.mediaDevices.getUserMedia({ audio: true });
+                const mime = preferredAudioType();
+                mediaRecorder = mime ? new MediaRecorder(stream, { mimeType: mime }) : new MediaRecorder(stream);
+                audioChunks = [];
+                voiceDiscard = false;
+                const usedType = mediaRecorder.mimeType || mime || 'audio/webm';
+                mediaRecorder.ondataavailable = (event) => {
+                    if (event.data && event.data.size) audioChunks.push(event.data);
+                };
+                mediaRecorder.onstop = async () => {
+                    showRec(false);
+                    if (recTimer) { clearInterval(recTimer); recTimer = null; }
+                    stream.getTracks().forEach(track => track.stop());
+                    const discard = voiceDiscard;
+                    voiceDiscard = false;
+                    mediaRecorder = null;
+                    if (discard) return;
+                    const audioBlob = new Blob(audioChunks, { type: usedType });
+                    const ext = usedType.indexOf('mp4') >= 0 || usedType.indexOf('aac') >= 0 ? 'm4a' : (usedType.indexOf('ogg') >= 0 ? 'ogg' : 'webm');
+                    const fileName = 'voice_' + Date.now() + '.' + ext;
+                    if (!audioBlob.size) { toast('Пустая запись'); return; }
+                    if (audioBlob.size > 700000) { toast('Слишком длинное голосовое. Запишите короче.'); return; }
+                    if (window.desktopApp && window.desktopApp.saveVoiceMessage) {
+                        try { await window.desktopApp.saveVoiceMessage(await audioBlob.arrayBuffer(), fileName); }
+                        catch (e) { console.warn(e); }
+                    }
+                    const reader = new FileReader();
+                    reader.onload = async (ev) => {
+                        const data = String(ev.target.result || '');
+                        if (data.length > 950000) { toast('Голосовое не влезает в сообщение'); return; }
+                        const msgData = buildOutgoing({
+                            text: '🎤 Голосовое сообщение',
+                            file: { name: fileName, type: usedType, data }
+                        });
+                        const id = genId();
+                        chatMessages.push({ id, ...msgData });
+                        renderChatMessages();
+                        try { await saveChatDoc(msgData, id); }
+                        catch (err) {
+                            chatMessages = chatMessages.filter(m => m.id !== id);
+                            renderChatMessages();
+                            toast('Не отправилось: ' + (err.message || err.code || 'ошибка'));
+                        }
+                    };
+                    reader.readAsDataURL(audioBlob);
+                };
+                mediaRecorder.start();
+                recStarted = Date.now();
+                showRec(true);
+                if ($('recTime')) $('recTime').textContent = '0:00';
+                recTimer = setInterval(() => {
+                    if ($('recTime')) $('recTime').textContent = fmtRec(Date.now() - recStarted);
+                }, 250);
+            } catch (err) {
+                console.error(err);
+                showRec(false);
+                try {
+                    if (window.StroyNative && typeof window.StroyNative.requestPermissions === 'function') window.StroyNative.requestPermissions();
+                } catch (e) { /* ignore */ }
+                toast('Нет доступа к микрофону. Разрешите его в настройках телефона.');
+            }
+        }
+
+        /* ================= ГРУППЫ ================= */
+        function openGroupModal() {
+            const list = $('groupUsersList');
+            const users = recipients.filter(r => r.uid && r.uid !== currentUserId());
+            list.innerHTML = users.map(u => `
+    <div class="group-user-item">
+      <input type="checkbox" value="${u.uid}" id="g_${u.uid}">
+      <label for="g_${u.uid}">${esc(u.name)} (${esc(u.role || '')})</label>
+    </div>`).join('');
+            $('groupName').value = '';
+            openModal('groupModal');
+        }
+        $('groupModalBtn').addEventListener('click', openGroupModal);
+
+        async function createGroup() {
+            const name = $('groupName').value.trim();
+            if (!name) return toast('Введите название');
+            const members = [currentUserId()];
+            document.querySelectorAll('#groupUsersList input:checked').forEach(cb => members.push(cb.value));
+            if (members.length < 2) return toast('Выберите хотя бы одного участника');
+            if (!window.FB) return;
+            try {
+                await window.FB.addDoc(window.FB.collection(window.FB.db, 'groups'), {
+                    name, members, createdBy: currentUserId(), createdAt: new Date().toISOString()
+                });
+                toast('Группа создана');
+                closeModal('groupModal');
+            } catch (e) { toast('Ошибка: ' + e.message); }
+        }
+        $('createGroupBtn').addEventListener('click', createGroup);
+
+        /* ================= RENDER ALL ================= */
+        function renderAll() {
+            renderMaterials();
+            renderTools();
+            renderSupplies();
+            renderCart();
+            renderNotifs();
+            applySettings();
+            renderChatUsers();
+            if (activeChatUser) renderChatMessages();
+        }
+
+        /* ================= ГЛОБАЛЬНЫЙ ДЕЛЕГИРОВАННЫЙ КЛИК ================= */
+        document.addEventListener('click', async e => {
+            const close = e.target.closest('[data-close]');
+            if (close) { closeModal(close.dataset.close); return; }
+            const btn = e.target.closest('[data-act]');
+            if (!btn) return;
+            const act = btn.dataset.act, id = btn.dataset.id;
+
+            if (act === 'm-history') return openHistory(id);
+            if (act === 'm-spend') return openSpend(id);
+            if (act === 'm-edit') return editMat(id);
+            if (act === 'm-del') return delMat(id);
+
+            if (act === 't-toggle') return toggleRepairState(id);
+            if (act === 't-edit') return editTool(id);
+            if (act === 't-del') return delTool(id);
+
+            if (act === 's-approve') return setSupStage(id, 'contract-negotiation');
+            if (act === 's-reject') return setSupStage(id, 'rejected');
+            if (act === 's-edit') return editSup(id);
+            if (act === 's-del') return delSup(id);
+
+            if (act === 'c-del') return removeCartItem(id);
+            if (act === 'r-select') { selectedRecipient = id; renderRecipients(); return; }
+
+            if (act === 'open-user') return selectChatUser(id, 'user');
+            if (act === 'open-group') return selectChatUser(id, 'group');
+            if (act === 'm-msg-menu') {
+                msgMenuId = id;
+                const m = chatMessages.find(x => x.id === id);
+                if ($('msgSheetPreview')) $('msgSheetPreview').textContent = (m && (m.text || 'Сообщение')) || '';
+                $('msgSheet').classList.add('open');
+                return;
+            }
+            if (act === 'open-img') return window.open(btn.dataset.src, '_blank');
+        });
+
+        document.querySelectorAll('.mo').forEach(m => m.addEventListener('click', e => { if (e.target === m) m.classList.remove('open'); }));
+
+        $('themeLight').addEventListener('click', () => setTheme('light'));
+        $('themeDark').addEventListener('click', () => setTheme('dark'));
+        document.querySelectorAll('.chip[data-look]').forEach(b => b.addEventListener('click', () => {
+            settings[b.dataset.look] = b.dataset.value;
+            saveLocal();
+            applySettings();
+        }));
+        $('testFbBtn').addEventListener('click', testFirebase);
+
+        /* ================= START ================= */
+        let fbStarted = false;
+        function startFirebase() {
+            if (fbStarted || !window.FB) return;
+            fbStarted = true;
+            window.FB.onAuthStateChanged(window.FB.auth, onAuth);
+        }
+        if (document.readyState === 'loading') {
+            document.addEventListener('DOMContentLoaded', () => {
+                if (window.FB) startFirebase();
+                else window.addEventListener('firebase-ready', startFirebase, { once: true });
+            });
+        } else {
+            if (window.FB) startFirebase();
+            else window.addEventListener('firebase-ready', startFirebase, { once: true });
+        }
+
+        function openProfileEditor() {
+            profilePhotoDraft = undefined;
+            const name = myName();
+            if ($('profileName')) $('profileName').value = name === 'Вы' ? '' : name;
+            if ($('profileRole')) $('profileRole').value = myRole();
+            if ($('profileEmail')) $('profileEmail').textContent = myEmail();
+            paintAva($('profileAvaPreview'), name, myPhoto());
+            openModal('profileModal');
+            closeMobileSidebar();
+        }
+        function resizePhoto(file) {
+            return new Promise((resolve, reject) => {
+                const img = new Image();
+                const url = URL.createObjectURL(file);
+                img.onload = () => {
+                    const max = 320;
+                    const scale = Math.min(1, max / Math.max(img.width, img.height));
+                    const canvas = document.createElement('canvas');
+                    canvas.width = Math.max(1, Math.round(img.width * scale));
+                    canvas.height = Math.max(1, Math.round(img.height * scale));
+                    canvas.getContext('2d').drawImage(img, 0, 0, canvas.width, canvas.height);
+                    URL.revokeObjectURL(url);
+                    resolve(canvas.toDataURL('image/jpeg', 0.72));
+                };
+                img.onerror = () => { URL.revokeObjectURL(url); reject(new Error('Фото не открылось')); };
+                img.src = url;
+            });
+        }
+        async function saveProfile() {
+            const name = ($('profileName').value || '').trim();
+            const role = ($('profileRole').value || '').trim();
+            if (!name) return toast('Введите имя');
+            if (!window.FB || !window.FB.auth.currentUser) return toast('Нет входа');
+            const uid = currentUserId();
+            const data = { uid, name, role, email: myEmail(), updatedAt: new Date().toISOString() };
+            if (profilePhotoDraft !== undefined) data.photo = profilePhotoDraft || '';
+            const btn = $('saveProfileBtn');
+            if (btn) btn.disabled = true;
+            try {
+                await window.FB.setDoc(window.FB.doc(window.FB.db, 'users', uid), data, { merge: true });
+                await window.FB.updateProfile(window.FB.auth.currentUser, { displayName: name });
+                myProfile = Object.assign({}, myProfile || {}, data);
+                renderMe();
+                renderChatUsers();
+                closeModal('profileModal');
+                toast('Профиль сохранён');
+            } catch (e) {
+                toast('Не сохранилось: ' + (e.message || e.code || 'ошибка'));
+            } finally {
+                if (btn) btn.disabled = false;
+            }
+        }
+        if ($('meCard')) $('meCard').addEventListener('click', openProfileEditor);
+        if ($('topProfileBtn')) $('topProfileBtn').addEventListener('click', () => switchView('settings'));
+        if ($('settingsProfile')) $('settingsProfile').addEventListener('click', openProfileEditor);
+        if ($('settingsLogout')) $('settingsLogout').addEventListener('click', logout);
+        if ($('pickPhotoBtn')) $('pickPhotoBtn').addEventListener('click', () => $('profilePhoto').click());
+        if ($('clearPhotoBtn')) $('clearPhotoBtn').addEventListener('click', () => {
+            profilePhotoDraft = '';
+            paintAva($('profileAvaPreview'), $('profileName').value || myName(), '');
+        });
+        if ($('profilePhoto')) $('profilePhoto').addEventListener('change', async (e) => {
+            const file = e.target.files && e.target.files[0];
+            e.target.value = '';
+            if (!file) return;
+            try {
+                profilePhotoDraft = await resizePhoto(file);
+                paintAva($('profileAvaPreview'), $('profileName').value || myName(), profilePhotoDraft);
+            } catch (err) { toast(err.message || 'Фото не подошло'); }
+        });
+        if ($('saveProfileBtn')) $('saveProfileBtn').addEventListener('click', saveProfile);
+        if ($('notifySwitch')) $('notifySwitch').addEventListener('change', async (e) => {
+            settings.notify = e.target.checked;
+            saveLocal();
+            if (e.target.checked) await requestAndroidPermissions();
+        });
+        if ($('testNotifyBtn')) $('testNotifyBtn').addEventListener('click', async () => {
+            settings.notify = true;
+            saveLocal();
+            if ($('notifySwitch')) $('notifySwitch').checked = true;
+            await requestAndroidPermissions();
+            showSystemNotice('СтройУчёт', 'Так будут приходить новые сообщения');
+            toast('Если разрешения есть, уведомление уже на экране');
+        });
+        function closeMsgSheet() { const s = $('msgSheet'); if (s) s.classList.remove('open'); msgMenuId = null; }
+        if ($('msgSheetClose')) $('msgSheetClose').addEventListener('click', closeMsgSheet);
+        if ($('msgSheet')) $('msgSheet').addEventListener('click', e => { if (e.target.id === 'msgSheet') closeMsgSheet(); });
+        if ($('msgEditBtn')) $('msgEditBtn').addEventListener('click', () => {
+            const id = msgMenuId;
+            closeMsgSheet();
+            beginEditMessage(id);
+        });
+        if ($('msgDeleteBtn')) $('msgDeleteBtn').addEventListener('click', () => {
+            const id = msgMenuId;
+            closeMsgSheet();
+            deleteChatMessage(id);
+        });
+
+        /* ================= ЛОГИКА ОБНОВЛЕНИЙ (Electron) ================= */
+        function checkAppVersion() {
+            if (window.desktopApp && window.desktopApp.version) {
+                $('appVersion').textContent = 'v' + window.desktopApp.version;
+            }
+        }
+
+        $('updateBtn').addEventListener('click', () => {
+            if (!window.desktopApp) return;
+            $('updateStatus').textContent = 'Проверка обновлений...';
+            window.desktopApp.checkForUpdates();
+        });
+
+        if (window.desktopApp) {
+            window.desktopApp.onUpdateAvailable((info) => {
+                if (confirm(`Доступна новая версия ${info.version}. Начать загрузку?`)) {
+                    $('updateStatus').textContent = 'Скачивание...';
+                    window.desktopApp.downloadUpdate();
+                } else {
+                    $('updateStatus').textContent = 'Обновление отменено.';
+                }
+            });
+
+            window.desktopApp.onUpdateNotAvailable(() => {
+                $('updateStatus').textContent = 'У вас последняя версия!';
+            });
+
+            window.desktopApp.onDownloadProgress((percent) => {
+                $('updateStatus').textContent = `Загрузка: ${Math.round(percent)}%`;
+            });
+
+            window.desktopApp.onUpdateDownloaded(() => {
+                $('updateStatus').textContent = 'Обновление готово!';
+                if (confirm('Обновление скачано. Перезапустить приложение для установки?')) {
+                    window.desktopApp.installUpdate();
+                }
+            });
+
+            window.desktopApp.onUpdateError((err) => {
+                $('updateStatus').textContent = 'Ошибка: ' + err;
+            });
+        }
+    </script>
+</body>
+
+</html>         

@@ -1,7 +1,7 @@
 {
   "name": "stroy-uchet",
-  "version": "1.0.0",
-  "description": "СтройУчёт - приложение для ПК",
+  "version": "31.9.1",
+  "description": "СтройУчёт — обновление с Google Диска, стиль капли",
   "main": "main.js",
   "scripts": {
     "start": "electron .",
@@ -21,6 +21,7 @@
     },
     "files": [
       "main.js",
+      "preload.js",
       "www/**/*"
     ],
     "win": {
@@ -31,6 +32,14 @@
       "allowToChangeInstallationDirectory": true,
       "createDesktopShortcut": true,
       "shortcutName": "СтройУчёт"
+    },
+    "publish": {
+      "provider": "github",
+      "owner": "gusevigor618-sudo",
+      "repo": "stroy-uchet"
     }
+  },
+  "dependencies": {
+    "electron-updater": "^6.3.9"
   }
 }
